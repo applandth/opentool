@@ -412,12 +412,14 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;padding:0 16px 32px;m
           <option value="241x105" data-th="ซองยาว No.9 105×241 มม. · A4 พับ 3">No.9 long 105×241 mm · A4 folded in 3</option>
           <option value="162x114" data-th="C6 114×162 มม. · A4 พับ 4 / A6">C6 114×162 mm · A4 folded in 4 / A6</option>
           <option value="229x162" data-th="C5 162×229 มม. · A4 พับครึ่ง / A5">C5 162×229 mm · A4 folded in half / A5</option>
-          <option value="324x229" data-th="C4 229×324 มม. · A4 ไม่พับ">C4 229×324 mm · A4 flat</option>
-          <option value="353x250" data-th="B4 250×353 มม. · เอกสารหนา / ซองขยายข้าง">B4 250×353 mm · thick documents</option>
+          <option value="148x105" data-th="กระดาษ A6 105×148 มม.">A6 paper 105×148 mm</option>
+          <option value="210x148" data-th="กระดาษ A5 148×210 มม.">A5 paper 148×210 mm</option>
+          <option value="250x176" data-th="กระดาษ B5 176×250 มม.">B5 paper 176×250 mm</option>
+          <option value="297x210" data-th="กระดาษ A4 210×297 มม. · ใหญ่สุด">A4 paper 210×297 mm · largest</option>
           <option value="custom" data-th="กำหนดเอง">Custom</option>
         </select></label>
       <label id="envCustom" hidden><span data-th="กว้าง×สูง (มม.)">W×H (mm)</span>
-        <span style="display:flex;gap:6px"><input id="envW" type="number" min="80" max="460" value="220" aria-label="Width mm"><input id="envH" type="number" min="60" max="330" value="110" aria-label="Height mm"></span></label>
+        <span style="display:flex;gap:6px"><input id="envW" type="number" min="80" max="297" value="220" aria-label="Width mm"><input id="envH" type="number" min="60" max="210" value="110" aria-label="Height mm"></span></label>
       <button type="button" class="btn small" onclick="print()" data-th="🖨️ พิมพ์ / บันทึก PDF">🖨️ Print / Save as PDF</button>
       <button type="button" class="btn ghost small" id="envClear" data-th="ล้างผู้รับ">Clear recipient</button>
     </div>
@@ -1199,7 +1201,7 @@ $('#envClear').onclick = () => { $('#envTo').value = ''; };
 function envSize() {
   const v = $('#envSize').value, custom = v === 'custom';
   $('#envCustom').hidden = !custom;
-  const [w, h] = custom ? [+$('#envW').value || 220, +$('#envH').value || 110] : v.split('x').map(Number);
+  const [w, h] = custom ? [Math.min(+$('#envW').value || 220, 297), Math.min(+$('#envH').value || 110, 210)] : v.split('x').map(Number); // custom size capped at A4 landscape
   $('#envBox').style.cssText = `--w:${w}mm;--h:${h}mm`;
   envPage.textContent = $('#env').hidden ? '' : `@page{size:${w}mm ${h}mm;margin:0}`;
 }
