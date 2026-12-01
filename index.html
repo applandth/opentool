@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OpenTool — Free online tools: QR Code, PDF, Watermark, Notes</title>
 <meta name="description" content="OpenTool: free online work tools with no sign-up and no data collection. QR code generator with logo, PDF merge and convert, document watermark, printable notes. Runs 100% in your browser. เครื่องมือทำงานฟรี ไม่ต้องสมัคร">
-<link rel="canonical" href="https://opentool.netlify.app/">
+<link rel="canonical" href="https://applandth.github.io/opentool/">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="icon" href="logo.png" type="image/png">
 <meta name="theme-color" content="#d97757">
@@ -13,15 +13,15 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="th_TH">
 <meta property="og:site_name" content="OpenTool">
-<meta property="og:url" content="https://opentool.netlify.app/">
+<meta property="og:url" content="https://applandth.github.io/opentool/">
 <meta property="og:title" content="OpenTool — Free online tools, no sign-up, no tracking">
 <meta property="og:description" content="QR codes, PDF tools, file conversion, watermarks and notes. Free forever, runs entirely in your browser.">
-<meta property="og:image" content="https://opentool.netlify.app/logo-512.png">
+<meta property="og:image" content="https://applandth.github.io/opentool/logo-512.png">
 <meta name="twitter:card" content="summary">
 <link rel="apple-touch-icon" href="logo-512.png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"WebApplication","name":"OpenTool","url":"https://opentool.netlify.app/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":["en","th"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online tools: QR code generator, PDF merge and convert, document watermark and printable notes. No sign-up, no data collected."},
+{"@type":"WebApplication","name":"OpenTool","url":"https://applandth.github.io/opentool/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":["en","th"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online tools: QR code generator, PDF merge and convert, document watermark and printable notes. No sign-up, no data collected."},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Is OpenTool really free?","acceptedAnswer":{"@type":"Answer","text":"Yes, 100% free. No sign-up, no credit card, no watermark on your QR codes, unlimited downloads."}},
 {"@type":"Question","name":"Do the QR codes expire?","acceptedAnswer":{"@type":"Answer","text":"Never. They are static QR codes: the data lives inside the code itself, so it scans forever as long as the destination link works."}},
@@ -708,7 +708,7 @@ $('#folderDlg').onclick = e => { if (e.target.id === 'folderDlg') e.target.close
 
 const ACTS = {
   login: async () => {
-    if (!driveReady()) throw new Error(L('Google sign-in only works on the website https://opentool.netlify.app, not when the file is opened straight from your computer.', 'เข้าสู่ระบบ Google ได้เฉพาะบนเว็บ https://opentool.netlify.app เท่านั้น เปิดไฟล์จากในเครื่องโดยตรงจะใช้ไม่ได้'));
+    if (!driveReady()) throw new Error(L('Google sign-in only works on the website https://applandth.github.io/opentool, not when the file is opened straight from your computer.', 'เข้าสู่ระบบ Google ได้เฉพาะบนเว็บ https://applandth.github.io/opentool เท่านั้น เปิดไฟล์จากในเครื่องโดยตรงจะใช้ไม่ได้'));
     await login(); if (pending) await upload(pending);
   },
   pick: openFolders,
