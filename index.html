@@ -191,6 +191,7 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;padding:0 16px 32px;m
 .env .efrom,.env .eto{position:absolute}
 .env .efrom b,.env .eto b{display:block;cursor:move;touch-action:none;user-select:none}
 .env .efrom b::before,.env .eto b::before{content:'✥ ';color:#0f766e}
+.env .guide{position:absolute;background:#ec4899;pointer-events:none;z-index:2}.env .gx{top:0;bottom:0;width:1px}.env .gy{left:0;right:0;height:1px}
 .env .efrom{left:4%;top:8%;font-size:.75em}
 .env .efrom textarea{width:calc(var(--w)*.45);height:5.2em}
 .env .stamp{position:absolute;top:calc(var(--h)*.08);right:calc(var(--h)*.08);width:calc(var(--h)*.2);height:calc(var(--h)*.24);border:1px dashed #999;display:grid;place-items:center;font-size:.55em;color:#999;text-align:center}
@@ -408,7 +409,7 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;padding:0 16px 32px;m
   </section>
   <section id="env" class="card" hidden>
     <h2><span class="step">✉️</span><span data-th="พิมพ์หน้าซองจดหมาย">Envelope printer</span></h2>
-    <p class="hint" data-th="เลือกขนาดซองตามเอกสาร · ลาก ✥ เพื่อย้ายกล่อง ลากมุมขวาล่างเพื่อขยาย/ย่อ · พิมพ์ลงบนตัวซองโดยตรง (ตั้งเครื่องพิมพ์เป็นขนาดเดียวกัน) · ที่อยู่ผู้ส่งจำไว้ในเครื่องให้ · กรอบแสตมป์ไม่ถูกพิมพ์">Pick the envelope that fits your document · drag ✥ to move a box, drag its bottom-right corner to resize · print straight onto the envelope (set the printer to the same paper size) · sender address is remembered on this device · the stamp box is not printed</p>
+    <p class="hint" data-th="เลือกขนาดซองตามเอกสาร · ลาก ✥ เพื่อย้ายกล่อง (ดูดเข้ากึ่งกลาง/ขอบ/แนวกล่องอื่น) ลากมุมขวาล่างเพื่อขยาย/ย่อ · พิมพ์ลงบนตัวซองโดยตรง (ตั้งเครื่องพิมพ์เป็นขนาดเดียวกัน) · ที่อยู่ผู้ส่งจำไว้ในเครื่องให้ · กรอบแสตมป์ไม่ถูกพิมพ์">Pick the envelope that fits your document · drag ✥ to move a box (snaps to centre, margins and the other box), drag its bottom-right corner to resize · print straight onto the envelope (set the printer to the same paper size) · sender address is remembered on this device · the stamp box is not printed</p>
     <div class="sizes">
       <label><span data-th="ขนาดซอง">Envelope size</span>
         <select id="envSize">
@@ -1204,15 +1205,28 @@ try { $('#envFrom').value = localStorage.getItem('env-from') || ''; } catch {}
 $('#envFrom').oninput = e => { try { localStorage.setItem('env-from', e.target.value); } catch {} };
 $('#envClear').onclick = () => { $('#envTo').value = ''; };
 // drag a box by its label; position kept in % so it survives an envelope size change
+// snaps box start/centre/end to margins, page centre and the other box's edges, with pink guide lines
+const [gx, gy] = ['gx', 'gy'].map(c => $('#envBox').appendChild(Object.assign(document.createElement('i'), { className: 'guide ' + c, hidden: true })));
+function snap(pos, size, lines) {
+  let best = [pos, null], d = 8; // snap distance in px
+  for (const L of lines) for (const o of [0, size / 2, size]) if (Math.abs(pos + o - L) < d) { d = Math.abs(pos + o - L); best = [L - o, L]; }
+  return best;
+}
 document.querySelectorAll('.env b').forEach(h => h.onpointerdown = e => {
   const box = h.parentElement, env = $('#envBox'), sx = e.clientX - box.offsetLeft, sy = e.clientY - box.offsetTop;
-  const pct = (v, max) => Math.max(0, Math.min(v, max)) * 100 + '%';
+  const other = [...env.querySelectorAll('.efrom,.eto')].find(b => b !== box);
   h.setPointerCapture(e.pointerId);
-  h.onpointermove = m => {
-    box.style.left = pct((m.clientX - sx) / env.clientWidth, 1 - box.offsetWidth / env.clientWidth);
-    box.style.top = pct((m.clientY - sy) / env.clientHeight, 1 - box.offsetHeight / env.clientHeight);
+  h.onpointermove = ev => {
+    const W = env.clientWidth, H = env.clientHeight, M = H * .08, bw = box.offsetWidth, bh = box.offsetHeight;
+    const clamp = (v, max) => Math.max(0, Math.min(v, max));
+    const [x, lx] = snap(clamp(ev.clientX - sx, W - bw), bw, [M, W / 2, W - M, other.offsetLeft, other.offsetLeft + other.offsetWidth / 2, other.offsetLeft + other.offsetWidth]);
+    const [y, ly] = snap(clamp(ev.clientY - sy, H - bh), bh, [M, H / 2, H - M, other.offsetTop, other.offsetTop + other.offsetHeight / 2, other.offsetTop + other.offsetHeight]);
+    box.style.left = clamp(x, W - bw) / W * 100 + '%';
+    box.style.top = clamp(y, H - bh) / H * 100 + '%';
+    gx.hidden = lx == null; gx.style.left = lx + 'px';
+    gy.hidden = ly == null; gy.style.top = ly + 'px';
   };
-  h.onpointerup = () => h.onpointermove = null;
+  h.onpointerup = () => { h.onpointermove = null; gx.hidden = gy.hidden = true; };
 });
 $('#envReset').onclick = () => document.querySelectorAll('.env .efrom,.env .eto,.env textarea').forEach(el => el.style.cssText = '');
 function envSize() {
