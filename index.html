@@ -183,7 +183,8 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;padding:0 16px 32px;m
 .note textarea{flex:1;resize:none;border:0;line-height:9mm;background-image:repeating-linear-gradient(transparent 0 calc(9mm - 1px),#bbb calc(9mm - 1px) 9mm)}
 .note .from{width:55%;display:grid;gap:1mm}
 .note .from input:first-child{font-weight:600}
-.env-wrap{overflow-x:auto;padding:8px 0 4px}
+.env-wrap{overflow:hidden;padding:8px 0 4px}
+.env{transform-origin:top left}
 /* Envelope front, real size in mm; text scales with envelope height */
 .env{width:var(--w);height:var(--h);margin:0 auto;background:#fff;color:#111;padding:calc(var(--h)*.08);position:relative;font-family:'Sarabun',sans-serif;font-size:calc(var(--h)*.042);line-height:1.45;box-shadow:0 4px 16px rgba(0,0,0,.18)}
 .env textarea{margin:0;border:0;border-radius:0;padding:0;background:transparent;color:#111;font:inherit;resize:both;overflow:hidden;box-shadow:none;outline:1px dashed #ccc;min-width:20mm;min-height:8mm;max-width:var(--w);max-height:var(--h)}
@@ -207,6 +208,7 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;padding:0 16px 32px;m
   body.wmp #wmPrint{display:block!important}
   #wmPrint img{display:block;width:100%;height:100vh;object-fit:contain}
   #wmPrint img:not(:last-child){break-after:page}
+  .env{transform:none!important;margin:0!important}.env-wrap{height:auto!important}
   body,main,#note,#env,.note-wrap,.env-wrap{margin:0!important;padding:0!important;max-width:none;background:#fff!important;border:0;box-shadow:none}
   .note,.env{margin:0;box-shadow:none}
   .env textarea{outline:0;resize:none}.env .stamp{visibility:hidden}.env b::before{content:none!important}
@@ -1213,14 +1215,14 @@ function snap(pos, size, lines) {
   return best;
 }
 document.querySelectorAll('.env b').forEach(h => h.onpointerdown = e => {
-  const box = h.parentElement, env = $('#envBox'), sx = e.clientX - box.offsetLeft, sy = e.clientY - box.offsetTop;
+  const box = h.parentElement, env = $('#envBox'), k = envK(), sx = e.clientX - box.offsetLeft * k, sy = e.clientY - box.offsetTop * k;
   const other = [...env.querySelectorAll('.efrom,.eto')].find(b => b !== box);
   h.setPointerCapture(e.pointerId);
   h.onpointermove = ev => {
     const W = env.clientWidth, H = env.clientHeight, M = H * .08, bw = box.offsetWidth, bh = box.offsetHeight;
     const clamp = (v, max) => Math.max(0, Math.min(v, max));
-    const [x, lx] = snap(clamp(ev.clientX - sx, W - bw), bw, [M, W / 2, W - M, other.offsetLeft, other.offsetLeft + other.offsetWidth / 2, other.offsetLeft + other.offsetWidth]);
-    const [y, ly] = snap(clamp(ev.clientY - sy, H - bh), bh, [M, H / 2, H - M, other.offsetTop, other.offsetTop + other.offsetHeight / 2, other.offsetTop + other.offsetHeight]);
+    const [x, lx] = snap(clamp((ev.clientX - sx) / k, W - bw), bw, [M, W / 2, W - M, other.offsetLeft, other.offsetLeft + other.offsetWidth / 2, other.offsetLeft + other.offsetWidth]);
+    const [y, ly] = snap(clamp((ev.clientY - sy) / k, H - bh), bh, [M, H / 2, H - M, other.offsetTop, other.offsetTop + other.offsetHeight / 2, other.offsetTop + other.offsetHeight]);
     box.style.left = clamp(x, W - bw) / W * 100 + '%';
     box.style.top = clamp(y, H - bh) / H * 100 + '%';
     gx.hidden = lx == null; gx.style.left = lx + 'px';
@@ -1235,7 +1237,20 @@ function envSize() {
   const [w, h] = custom ? [Math.min(+$('#envW').value || 220, 297), Math.min(+$('#envH').value || 110, 210)] : v.split('x').map(Number); // custom size capped at A4 landscape
   $('#envBox').style.cssText = `--w:${w}mm;--h:${h}mm`;
   envPage.textContent = $('#env').hidden ? '' : `@page{size:${w}mm ${h}mm;margin:0}`;
+  envFit();
 }
+// shrink the preview to fit the screen (print is always real size); drag maths divides by this scale
+const envK = () => +($('#envBox').dataset.k || 1);
+function envFit() {
+  const env = $('#envBox'), wrap = env.parentElement;
+  if (!wrap.clientWidth) return; // tab hidden
+  const k = Math.min(1, wrap.clientWidth / env.offsetWidth, innerHeight * .85 / env.offsetHeight);
+  env.dataset.k = k;
+  env.style.marginLeft = (wrap.clientWidth - env.offsetWidth * k) / 2 + 'px'; // centre the scaled sheet
+  env.style.transform = `scale(${k})`;
+  wrap.style.height = env.offsetHeight * k + 12 + 'px';
+}
+addEventListener('resize', envFit);
 ['envSize', 'envW', 'envH'].forEach(id => $('#' + id).oninput = envSize);
 
 function route() {
