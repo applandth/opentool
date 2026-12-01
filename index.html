@@ -1,0 +1,1221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenTool — Free online tools: QR Code, PDF, Watermark, Notes</title>
+<meta name="description" content="OpenTool: free online work tools with no sign-up and no data collection. QR code generator with logo, PDF merge and convert, document watermark, printable notes. Runs 100% in your browser. เครื่องมือทำงานฟรี ไม่ต้องสมัคร">
+<link rel="canonical" href="https://opentool.netlify.app/">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="icon" href="logo.png" type="image/png">
+<meta name="theme-color" content="#d97757">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="th_TH">
+<meta property="og:site_name" content="OpenTool">
+<meta property="og:url" content="https://opentool.netlify.app/">
+<meta property="og:title" content="OpenTool — Free online tools, no sign-up, no tracking">
+<meta property="og:description" content="QR codes, PDF tools, file conversion, watermarks and notes. Free forever, runs entirely in your browser.">
+<meta property="og:image" content="https://opentool.netlify.app/logo-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="apple-touch-icon" href="logo-512.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"OpenTool","url":"https://opentool.netlify.app/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":["en","th"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online tools: QR code generator, PDF merge and convert, document watermark and printable notes. No sign-up, no data collected."},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is OpenTool really free?","acceptedAnswer":{"@type":"Answer","text":"Yes, 100% free. No sign-up, no credit card, no watermark on your QR codes, unlimited downloads."}},
+{"@type":"Question","name":"Do the QR codes expire?","acceptedAnswer":{"@type":"Answer","text":"Never. They are static QR codes: the data lives inside the code itself, so it scans forever as long as the destination link works."}},
+{"@type":"Question","name":"Can I watermark a PDF for free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add text or a logo over every page of a PDF or image, adjust size, opacity and angle, then download. Files are processed in your browser."}},
+{"@type":"Question","name":"Are my files uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs in your browser. There is no server, so nothing is collected or stored."}}
+]}]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<script>try { document.documentElement.dataset.theme = localStorage.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'warm'); } catch { document.documentElement.dataset.theme = 'warm'; }</script>
+<script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
+<script src="https://accounts.google.com/gsi/client" async></script>
+<script src="https://apis.google.com/js/api.js" async></script>
+<style>
+:root,[data-theme=warm]{--bg:#faf9f5;--card:#fff;--txt:#141413;--mut:#6b6a65;--bd:#e8e6dc;--soft:#f0eee6;--accent:#d97757;--btn:#d97757;--on:#fff;--field:#fff;--head:'Anuphan',sans-serif;--r:16px;--glow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.04)}
+[data-theme=dark]{--bg:#1f1e1d;--card:#262624;--txt:#f5f4ef;--mut:#a3a199;--bd:#3a3936;--soft:#30302e;--field:#1f1e1d;--glow:none}
+[data-theme=neon]{--bg:#0a0a12;--card:#12121d;--txt:#e8e8ff;--mut:#8b8bb0;--bd:#2a2a44;--soft:#1c1c30;--accent:#22d3ee;--btn:linear-gradient(135deg,#22d3ee,#a855f7);--on:#0a0a12;--field:#0a0a12;--glow:0 0 0 1px #22d3ee22,0 0 40px #a855f71f}
+[data-theme=mono]{--bg:#fff;--card:#fff;--txt:#000;--mut:#666;--bd:#e2e2e2;--soft:#f4f4f4;--accent:#000;--btn:#000;--r:6px;--glow:none}
+[data-theme=pastel]{--bg:#f5f3ff;--txt:#1e1b4b;--mut:#6b7280;--bd:#e9e5ff;--soft:#ede9fe;--accent:#6d28d9;--btn:linear-gradient(135deg,#6d28d9,#db2777);--r:20px;--glow:0 12px 32px rgba(76,29,149,.09)}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Anuphan',system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;transition:background .3s,color .3s}
+.top{max-width:1100px;margin:0 auto;padding:16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-family:var(--head);font-weight:600;font-size:1.2rem;display:flex;align-items:center;gap:8px;color:inherit;text-decoration:none}
+.brand svg{width:32px;height:32px}
+.brand rect{fill:var(--accent)}.brand path{stroke:var(--on)}.brand circle{fill:var(--on)}
+.brand b{color:var(--accent)}
+.themes{display:flex;gap:6px;align-items:center}
+.themes button{width:24px;height:24px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--bd);cursor:pointer;padding:0;transition:.15s}
+.themes button:hover{transform:scale(1.15)}
+.themes button.on{box-shadow:0 0 0 2px var(--accent)}
+nav details.acct{position:relative;border:0;padding:0;margin:0 0 0 auto}
+@media(max-width:760px){.top .tabs{order:1;width:100%;justify-content:center}}
+.acct summary{list-style:none;margin:0;cursor:pointer;font-weight:600}
+.acct summary::-webkit-details-marker{display:none}
+.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;object-fit:cover;background:var(--btn);color:var(--on);box-shadow:0 0 0 2px var(--bd)}
+.acct[open] summary .avatar{box-shadow:0 0 0 2px var(--accent)}
+.acct .menu{position:absolute;right:0;top:calc(100% + 8px);width:min(310px,calc(100vw - 32px));background:var(--card);border:1px solid var(--bd);border-radius:var(--r);box-shadow:0 12px 32px rgba(0,0,0,.18);padding:16px;z-index:10;display:grid;gap:14px;font-size:.9rem}
+.mrow{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.mrow>span{color:var(--mut)}
+.seg{display:flex;background:var(--soft);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;padding:4px 12px;border-radius:999px;cursor:pointer;font:inherit;font-size:.85rem;color:var(--mut)}
+.seg button.on{background:var(--card);color:var(--txt);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.who{display:flex;gap:12px;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--bd);min-width:0}
+.who .avatar{width:44px;height:44px;flex:none}
+.who div{min-width:0}
+.who b,.who small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who small{color:var(--mut)}
+.menu .sep{border-top:1px solid var(--bd);padding-top:14px;display:grid;gap:8px}
+.menu .sep .btn{width:100%}
+#folderDlg{border:0;padding:0;border-radius:var(--r);background:var(--card);color:var(--txt);width:min(440px,calc(100vw - 32px));box-shadow:0 24px 64px rgba(0,0,0,.3)}
+#folderDlg::backdrop{background:rgba(0,0,0,.45)}
+.fd-head{display:flex;justify-content:space-between;align-items:center;padding:18px 20px 6px}
+.fd-head b{font-family:var(--head);font-size:1.1rem}
+.fd-x{border:0;background:none;font-size:1.2rem;cursor:pointer;color:var(--mut);border-radius:8px;padding:2px 8px}
+.fd-x:hover{background:var(--soft);color:var(--txt)}
+.fd-list{max-height:min(50vh,360px);overflow:auto;padding:4px 10px}
+.fd-list button{display:flex;gap:12px;align-items:center;width:100%;border:0;background:none;padding:10px 12px;border-radius:10px;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.fd-list button:hover{background:var(--soft)}
+.fd-list button.on{background:var(--soft);color:var(--accent);font-weight:600}
+.fd-list button>span:first-child{font-size:1.3rem}
+.fd-list small{display:block;color:var(--mut);font-size:.75rem;font-weight:400}
+.fd-list .ck{margin-left:auto}
+.fd-new{display:flex;gap:8px;padding:10px 20px}
+.fd-new input{margin:0}
+.fd-new .btn{white-space:nowrap}
+.fd-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 20px 16px;border-top:1px solid var(--bd)}
+.fd-foot button{border:0;background:none;font:inherit;font-size:.85rem;color:var(--mut);cursor:pointer;text-decoration:underline;padding:0}
+.fd-foot button:hover{color:var(--accent)}
+.hero{text-align:center;max-width:780px;margin:0 auto;padding:36px 16px 32px}
+.hero h1{font-family:var(--head);font-weight:700;font-size:clamp(2rem,5.5vw,3.4rem);line-height:1.25;margin:0 0 14px;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{color:var(--mut);margin:0 auto 18px;max-width:620px;font-size:1.05rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips span{background:var(--soft);border:1px solid var(--bd);border-radius:999px;padding:4px 12px;font-size:.85rem}
+main{max-width:1100px;margin:0 auto 48px;padding:0 16px}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:24px;box-shadow:var(--glow)}
+.card h2{font-family:var(--head);margin:0 0 16px;font-size:1.15rem;font-weight:600;display:flex;gap:10px;align-items:center}
+.step{background:var(--btn);color:var(--on);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:.85rem;flex:none;font-family:'Anuphan',sans-serif}
+.types{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-bottom:20px}
+.types button{border:1.5px solid var(--bd);background:var(--field);border-radius:12px;padding:10px 4px;cursor:pointer;font:inherit;font-size:.85rem;color:inherit;display:flex;flex-direction:column;align-items:center;gap:2px;transition:.15s}
+.types button span{font-size:1.5rem}
+.types button:hover{border-color:var(--accent);transform:translateY(-2px)}
+.types button.on{border-color:var(--accent);background:var(--soft);color:var(--accent);font-weight:600}
+label{display:block;font-size:.9rem;font-weight:500;margin-bottom:14px}
+label b{color:var(--accent)}
+input,select,textarea{width:100%;margin-top:6px;padding:10px 12px;border:1.5px solid var(--bd);border-radius:10px;font:inherit;background:var(--field);color:inherit}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--soft)}
+input[type=color]{height:44px;padding:4px;cursor:pointer}
+input,select,textarea,.check input{accent-color:var(--accent)}
+input[type=range]{padding:0}
+.check{display:flex;align-items:center;gap:8px}
+.check input{width:18px;height:18px;margin:0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+details{border-top:1px solid var(--bd);padding:14px 0 0;margin-top:14px}
+details:first-of-type{border:0;margin:0;padding-top:0}
+summary{cursor:pointer;font-weight:600;margin-bottom:12px}
+.hint{color:var(--mut);font-size:.8rem;font-weight:400}
+.swatches{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.swatches button{width:34px;height:34px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1.5px var(--bd);cursor:pointer}
+.swatches button:hover{transform:scale(1.1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 26px;font:inherit;font-weight:600;cursor:pointer;color:var(--on);background:var(--btn);transition:.15s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--txt);box-shadow:inset 0 0 0 1.5px var(--bd)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--accent);color:var(--accent)}
+.btn.small{padding:9px 18px;font-size:.9rem}
+.gen{width:100%;margin-top:20px;font-size:1.1rem}
+#result{max-width:560px;margin:0 auto;text-align:center}
+.preview{display:inline-block;padding:16px;border-radius:14px;background:repeating-conic-gradient(var(--soft) 0 25%,var(--card) 0 50%) 0 0/20px 20px;margin-bottom:16px}
+.preview canvas,.preview svg{display:block;width:min(300px,70vw);height:auto}
+.live{text-align:center;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--bd)}
+.live .preview{margin-bottom:4px}
+.live .preview canvas{width:min(220px,60vw)}
+.live .hint{margin:0 0 10px}
+.content{background:var(--soft);border-radius:12px;padding:10px 14px;font-size:.8rem;color:var(--mut);text-align:left;white-space:pre-wrap;word-break:break-all;max-height:120px;overflow:auto;margin:0 0 20px}
+.dl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:16px}
+.done{font-family:var(--head);font-size:1.5rem;font-weight:600;margin:0 0 4px}
+.drop{display:block;border:2px dashed var(--bd);border-radius:12px;padding:28px 12px;margin:12px 0 4px;text-align:center;cursor:pointer;color:var(--mut);transition:.15s}
+.drop:hover{border-color:var(--accent);color:var(--accent);background:var(--soft)}
+.drive-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9rem}
+footer{text-align:center;color:var(--mut);font-size:.85rem;padding:0 16px 32px;max-width:640px;margin:0 auto}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:4px}
+.tabs a{padding:4px 12px;border-radius:999px;color:var(--mut);text-decoration:none;font-size:.85rem;font-weight:500}
+.tabs a.on{background:var(--btn);color:var(--on)}
+.top{flex-wrap:wrap}
+.pages{--th:140px;display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--th),1fr));gap:12px;margin:16px 0}
+.zoom{display:flex;align-items:center;gap:10px;margin:0}
+.zoom input{width:180px;margin:0}
+#pv{border:0;padding:12px;border-radius:var(--r);background:var(--card);color:var(--txt);max-width:95vw;max-height:95vh;text-align:center;cursor:zoom-out}
+#pv::backdrop{background:rgba(0,0,0,.7)}
+#pv img{display:block;margin:auto;max-width:90vw;max-height:85vh;background:#fff}
+#pv img.side{max-width:85vh;max-height:90vw}
+#pv p{margin:8px 0 0}
+.pg img{cursor:zoom-in}
+.pg{border:1.5px solid var(--bd);border-radius:12px;padding:8px;background:var(--field);text-align:center;cursor:grab;font-size:.8rem;user-select:none}
+.pg:hover{border-color:var(--accent)}
+.pg.drag{opacity:.35}
+.pg .th{height:calc(var(--th) * 1.1);display:grid;place-items:center;overflow:hidden}
+.pg img{max-width:100%;max-height:var(--th);background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);transition:transform .2s}
+.pg .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg .tools{display:flex;justify-content:center}
+.pg .tools button{border:0;background:none;cursor:pointer;font-size:1rem;padding:4px 7px;color:inherit;border-radius:6px}
+.pg .tools button:hover{background:var(--soft);color:var(--accent)}
+.btn:disabled{opacity:.5;cursor:wait;transform:none}
+.wm-prev{display:grid;place-items:center;min-height:240px;margin:0;color:var(--mut);text-align:center}
+.wm-prev canvas{width:100%;max-width:520px;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+/* NoteNoi: note on the top half of an A4 sheet (210 x 148.5 mm), always white paper whatever the theme */
+.note-wrap{overflow-x:auto;padding:8px 0 4px}
+.note{width:210mm;height:148.5mm;margin:0 auto;background:#fff;color:#111;padding:10mm 14mm;display:flex;flex-direction:column;gap:4mm;font-family:'Sarabun',sans-serif;line-height:1.5;box-shadow:0 4px 16px rgba(0,0,0,.18);border-bottom:1px dashed #999}
+.note header{display:flex;align-items:center;gap:3mm;border-bottom:2px solid #0f766e;padding-bottom:2.5mm}
+.note header svg{width:12mm;height:12mm}
+.note header b{font-size:22pt;color:#0f766e;letter-spacing:.5px}
+.note header b span{color:#f59e0b}
+.note .to{display:flex;align-items:baseline;gap:3mm;margin:0}
+.note .to span{font-weight:600;font-size:14pt}
+.note input,.note textarea{margin:0;border:0;border-bottom:1px dotted #888;border-radius:0;padding:.5mm 0;background:transparent;color:#111;font:inherit;font-size:14pt;box-shadow:none}
+.note input:focus,.note textarea:focus{box-shadow:none;border-color:#0f766e}
+.note textarea{flex:1;resize:none;border:0;line-height:9mm;background-image:repeating-linear-gradient(transparent 0 calc(9mm - 1px),#bbb calc(9mm - 1px) 9mm)}
+.note .from{width:55%;display:grid;gap:1mm}
+.note .from input:first-child{font-weight:600}
+.env-wrap{overflow-x:auto;padding:8px 0 4px}
+/* Envelope front, real size in mm; text scales with envelope height */
+.env{width:var(--w);height:var(--h);margin:0 auto;background:#fff;color:#111;padding:calc(var(--h)*.08);position:relative;font-family:'Sarabun',sans-serif;font-size:calc(var(--h)*.042);line-height:1.45;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+.env textarea{margin:0;border:0;border-radius:0;padding:0;background:transparent;color:#111;font:inherit;resize:none;overflow:hidden;box-shadow:none;outline:1px dashed #ccc}
+.env .efrom{width:50%;font-size:.75em}
+.env .efrom textarea{height:5.2em}
+.env .stamp{position:absolute;top:calc(var(--h)*.08);right:calc(var(--h)*.08);width:calc(var(--h)*.2);height:calc(var(--h)*.24);border:1px dashed #999;display:grid;place-items:center;font-size:.55em;color:#999;text-align:center}
+.env .eto{position:absolute;left:42%;right:calc(var(--h)*.08);top:46%}
+.env .eto b{font-size:.8em}
+.env .eto textarea{height:5.6em;font-size:1.15em}
+.sizes{display:flex;flex-wrap:wrap;gap:8px;align-items:end;justify-content:center;margin-bottom:12px}
+.sizes select{width:auto}.sizes input{width:90px}
+@media print{
+  @page{size:A4 portrait;margin:0}
+  body:not(.wmp)>:not(main),main>:not(#note,#env),#note>:not(.note-wrap),#env>:not(.env-wrap){display:none!important}
+  body.wmp>:not(#wmPrint){display:none!important}
+  body.wmp #wmPrint{display:block!important}
+  #wmPrint img{display:block;width:100%;height:100vh;object-fit:contain}
+  #wmPrint img:not(:last-child){break-after:page}
+  body,main,#note,#env,.note-wrap,.env-wrap{margin:0!important;padding:0!important;max-width:none;background:#fff!important;border:0;box-shadow:none}
+  .note,.env{margin:0;box-shadow:none}
+  .env textarea{outline:0}.env .stamp{visibility:hidden}
+  .env textarea:placeholder-shown,.env b:has(+textarea:placeholder-shown){visibility:hidden}
+  .note input{border-color:transparent}
+  /* empty fields don't print */
+  .note input:placeholder-shown,.note textarea:placeholder-shown{visibility:hidden}
+  .note .from input:placeholder-shown,.note .to:has(input:placeholder-shown){display:none}
+}
+[hidden],#wmPrint{display:none!important}
+.faq summary{cursor:pointer;font-weight:600;padding:8px 0}.faq p{margin:0 0 8px;color:var(--mut)}
+</style>
+</head>
+<body>
+<nav class="top">
+  <a class="brand" href="#"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16"/><path d="M46.49 28.12A15 15 0 1 1 35.88 17.51" fill="none" stroke-width="7" stroke-linecap="round"/><circle cx="43.6" cy="20.4" r="4.2"/></svg><span>Open<b>Tool</b></span></a>
+  <div class="tabs"><a href="#">🔳 QR Code</a><a href="#pdf" data-th="📄 PDF & แปลงไฟล์">📄 PDF & Convert</a><a href="#wm" data-th="💧 ลายน้ำ">💧 Watermark</a><a href="#note">📝 NoteNoi</a><a href="#env" data-th="✉️ หน้าซอง">✉️ Envelope</a></div>
+  <details class="acct" id="acct">
+    <summary id="acctBtn" aria-label="Account and settings"></summary>
+    <div class="menu">
+      <div id="acctTop"></div>
+      <div class="mrow"><span data-th="ภาษา">Language</span><div class="seg" id="langSeg"><button type="button" data-l="en">English</button><button type="button" data-l="th">ไทย</button></div></div>
+      <div class="mrow"><span data-th="ธีม">Theme</span><div class="themes" id="themes"></div></div>
+      <div id="acctBottom" class="sep"></div>
+    </div>
+  </details>
+</nav>
+<header class="hero">
+  <h1 data-th="เครื่องมือทำงานฟรี<br><em>ไม่ต้องสมัคร ไม่เก็บข้อมูล</em>">Free work tools.<br><em>No sign-up. No tracking.</em></h1>
+  <p data-th="QR Code, จัดการ PDF, แปลงไฟล์, ใส่ลายน้ำ, เขียนโน้ต รวมไว้ที่เดียว ฟรีตลอดไป ทุกอย่างทำงานในเบราว์เซอร์ของคุณ ไฟล์ไม่ถูกส่งไปไหน">QR codes, PDF tools, file conversion, watermarks and notes, all in one place and free forever. Everything runs in your browser, so your files never leave your device.</p>
+  <div class="chips">
+    <span data-th="💸 ฟรีตลอดไป">💸 $0 forever</span><span data-th="🔒 ไม่เก็บข้อมูล">🔒 No data collected</span><span data-th="♾️ ใช้ได้ไม่จำกัด">♾️ Unlimited</span><span data-th="🙅 ไม่ต้องสมัคร">🙅 No sign-up</span>
+  </div>
+</header>
+
+<main>
+  <section id="home" class="grid">
+    <form id="form" class="card" novalidate>
+      <h2><span class="step">1</span><span data-th="ใส่อะไรดี?">What goes in it?</span></h2>
+      <div class="types" id="types"></div>
+      <div id="fields"></div>
+      <button class="btn gen" type="submit" data-th="สร้าง QR เลย 🚀">Generate 🚀</button>
+    </form>
+
+    <form class="card" id="style">
+      <h2><span class="step">2</span><span data-th="ปรับแต่งให้ปัง ✨">Customize ✨</span></h2>
+      <div class="live">
+        <div class="preview" id="live"></div>
+        <p class="hint" data-th="ตัวอย่างสด · ปรับปุ๊บ เห็นปั๊บ">Live preview · updates as you tweak</p>
+        <button type="reset" class="btn ghost small" data-th="↺ รีเซ็ตสไตล์">↺ Reset style</button>
+      </div>
+      <details open>
+        <summary data-th="🎨 สี">🎨 Colors</summary>
+        <div class="swatches" id="swatches"></div>
+        <div class="row">
+          <label><span data-th="สีจุด">Dots</span><input type="color" id="c1" value="#1e1b4b"></label>
+          <label><span data-th="สีพื้นหลัง">Background</span><input type="color" id="bg" value="#ffffff"></label>
+        </div>
+        <label class="check"><input type="checkbox" id="grad"><span data-th="ใช้สีไล่ระดับ (Gradient)">Use a gradient</span></label>
+        <div class="row" id="gradBox" hidden>
+          <label><span data-th="สีที่ 2">Second color</span><input type="color" id="c2" value="#db2777"></label>
+          <label><span data-th="แบบไล่สี">Gradient type</span><select id="gradType"><option value="linear" data-th="เส้นตรง">Linear</option><option value="radial" data-th="วงกลม">Radial</option></select></label>
+        </div>
+        <label class="check"><input type="checkbox" id="transparent"><span data-th="พื้นหลังโปร่งใส">Transparent background</span></label>
+        <p class="hint" data-th="พื้นหลังโปร่งใสใช้ได้กับ PNG / SVG / WEBP · บางแอปดูรูปจะโชว์เป็นพื้นดำ อยากได้พื้นขาวก็เอาติ๊กออก">Transparent works for PNG / SVG / WEBP · some image viewers show it as black, untick for a white background</p>
+      </details>
+      <details open>
+        <summary data-th="🔳 รูปแบบ">🔳 Pattern</summary>
+        <label><span data-th="รูปแบบจุด">Dot style</span>
+          <select id="dotType">
+            <option value="square" data-th="สี่เหลี่ยม">Square</option><option value="dots" data-th="วงกลม">Dots</option>
+            <option value="rounded" selected data-th="มน">Rounded</option><option value="extra-rounded" data-th="มนพิเศษ">Extra rounded</option>
+            <option value="classy" data-th="คลาสสิก">Classy</option><option value="classy-rounded" data-th="คลาสสิกมน">Classy rounded</option>
+          </select>
+        </label>
+        <div class="row">
+          <label><span data-th="กรอบมุม">Corner frame</span><select id="csType"><option value="square" data-th="สี่เหลี่ยม">Square</option><option value="extra-rounded" selected data-th="มน">Rounded</option><option value="dot" data-th="วงกลม">Circle</option></select></label>
+          <label><span data-th="สีกรอบมุม">Frame color</span><input type="color" id="csColor" value="#6d28d9"></label>
+        </div>
+        <div class="row">
+          <label><span data-th="จุดกลางมุม">Corner dot</span><select id="cdType"><option value="square" data-th="สี่เหลี่ยม">Square</option><option value="dot" selected data-th="วงกลม">Circle</option></select></label>
+          <label><span data-th="สีจุดกลางมุม">Corner dot color</span><input type="color" id="cdColor" value="#db2777"></label>
+        </div>
+      </details>
+      <details>
+        <summary data-th="🖼️ โลโก้">🖼️ Logo</summary>
+        <label><span data-th="อัปโหลดรูปโลโก้">Upload a logo</span> <span class="hint">(PNG, JPG, SVG)</span><input type="file" id="logo" accept="image/*"></label>
+        <label><span data-th="ขนาดโลโก้">Logo size</span> <span class="hint" id="logoSizeV">40%</span><input type="range" id="logoSize" min="0.1" max="0.5" step="0.05" value="0.4"></label>
+        <button type="button" class="btn ghost small" id="logoClear" data-th="ลบโลโก้">Remove logo</button>
+      </details>
+      <details>
+        <summary data-th="⚙️ ขั้นสูง">⚙️ Advanced</summary>
+        <label><span data-th="ขนาด">Size</span> <span class="hint" id="sizeV">600 px</span><input type="range" id="size" min="200" max="2000" step="50" value="600"></label>
+        <label><span data-th="ขอบ">Margin</span> <span class="hint" id="marginV">10 px</span><input type="range" id="margin" min="0" max="60" value="10"></label>
+        <label>Error correction <span class="hint" data-th="(ยิ่งสูงยิ่งทน แปะโลโก้ได้ชิล ๆ)">(higher = more robust, better with a logo)</span>
+          <select id="ecl"><option value="L" data-th="ต่ำ (L 7%)">Low (L 7%)</option><option value="M" data-th="กลาง (M 15%)">Medium (M 15%)</option><option value="Q" selected data-th="ค่อนข้างสูง (Q 25%)">Quartile (Q 25%)</option><option value="H" data-th="สูง (H 30%)">High (H 30%)</option></select>
+        </label>
+      </details>
+    </form>
+  </section>
+
+  <section id="result" class="card" hidden>
+    <p class="done" data-th="🎉 เสร็จแล้ว! จ่ายไป ฿0">🎉 Done! You paid $0</p>
+    <p class="hint" id="resultType"></p>
+    <div class="preview" id="preview"></div>
+    <pre class="content" id="content"></pre>
+    <div class="dl">
+      <button class="btn small" data-ext="png">⬇️ PNG</button>
+      <button class="btn small" data-ext="svg">⬇️ SVG</button>
+      <button class="btn small" data-ext="jpeg">⬇️ JPG</button>
+      <button class="btn small" data-ext="webp">⬇️ WEBP</button>
+    </div>
+    <p class="hint" data-th="ดาวน์โหลดกี่รอบก็ได้ ไม่มีใครมาขอเลขบัตร 💳❌">Download as many times as you like. Nobody asks for your card 💳❌</p>
+    <div class="dl">
+      <button class="btn ghost" id="edit" data-th="✏️ แก้ต่อ">✏️ Keep editing</button>
+      <button class="btn ghost" id="again" data-th="🔄 สร้างอันใหม่">🔄 Make a new one</button>
+    </div>
+  </section>
+
+  <section id="pdf" class="card" hidden>
+    <h2><span class="step">📄</span><span data-th="PDF & แปลงไฟล์ ฟรี">PDF & file conversion, free</span></h2>
+    <p class="hint" data-th="รวมไฟล์ PDF · ลากจัดเรียงหน้า · หมุน/ลบหน้า · แปลงรูปเป็น PDF · แปลง PDF เป็น PNG / JPG / TXT<br>ทำในเบราว์เซอร์ล้วน ๆ ไฟล์ไม่ถูกอัปโหลดไปไหน 🔒">Merge PDFs · drag to reorder pages · rotate/delete pages · images to PDF · PDF to PNG / JPG / TXT<br>Runs entirely in your browser, files are never uploaded 🔒</p>
+    <label class="drop"><span data-th="📂 ลาก PDF หรือรูปภาพมาวาง (หลายไฟล์ได้) หรือคลิกเพื่อเลือก<br><span class=&quot;hint&quot;>เพิ่มไฟล์ทีหลังได้เรื่อย ๆ หน้าใหม่ต่อท้ายให้</span>">📂 Drop PDFs or images here (multiple OK) or click to choose<br><span class="hint">Add more files any time, new pages go at the end</span></span><input type="file" id="pdfIn" accept="application/pdf,image/*" multiple hidden></label>
+    <p class="hint" id="pdfStatus" aria-live="polite"></p>
+    <div id="pdfBar" hidden>
+      <label class="zoom"><span data-th="🔍 ขนาดหน้า">🔍 Page size</span><input type="range" id="thSize" min="90" max="400" step="10" value="140"></label>
+      <p class="hint" data-th="คลิกที่หน้าเพื่อดูเต็ม ๆ · ลากการ์ดเพื่อสลับลำดับ หรือใช้ปุ่ม ◀ ▶ · ⟳ หมุน 90° · ✕ ลบหน้า">Click a page to view it full size · drag cards to reorder or use ◀ ▶ · ⟳ rotate 90° · ✕ delete page</p>
+    </div>
+    <div class="pages" id="pages"></div>
+    <dialog id="pv" aria-label="Page preview"><img alt=""><p class="hint"></p></dialog>
+    <div id="pdfActions" hidden>
+      <div class="dl">
+        <button class="btn small" data-out="pdf">⬇️ PDF</button>
+        <button class="btn small" data-out="png">⬇️ PNG</button>
+        <button class="btn small" data-out="jpg">⬇️ JPG</button>
+        <button class="btn small" data-out="txt">⬇️ TXT</button>
+        <button class="btn small" data-out="drive" data-auth hidden data-th="☁️ บันทึกลง Google Drive">☁️ Save to Google Drive</button>
+        <button class="btn ghost small" id="pdfClear" data-th="🗑️ ล้างทั้งหมด">🗑️ Clear all</button>
+      </div>
+      <p class="hint" data-th="Word / Excel → PDF: เปิดไฟล์แล้วกด Print → Save as PDF ได้เลย ไม่ต้องพึ่งเว็บไหน">Word / Excel → PDF: open the file, Print → Save as PDF. No website needed.</p>
+    </div>
+  </section>
+
+  <section id="wm" class="card" hidden>
+    <h2><span class="step">💧</span><span data-th="ใส่ลายน้ำเอกสาร">Watermark documents</span></h2>
+    <p class="hint" data-th="ใส่ข้อความหรือโลโก้ทับทุกหน้าของ PDF และรูปภาพ · ทำในเบราว์เซอร์ล้วน ๆ ไฟล์ไม่ถูกอัปโหลดไปไหน 🔒">Stamp text or a logo over every page of a PDF or image · runs entirely in your browser, files are never uploaded 🔒</p>
+    <div class="grid">
+      <div>
+        <label class="drop"><span data-th="📂 ลาก PDF หรือรูปภาพมาวาง (หลายไฟล์ได้) หรือคลิกเพื่อเลือก">📂 Drop PDFs or images here (multiple OK) or click to choose</span><input type="file" id="wmIn" accept="application/pdf,image/*" multiple hidden></label>
+        <p class="hint" id="wmStatus" aria-live="polite"></p>
+        <label><span data-th="ข้อความลายน้ำ">Watermark text</span><input id="wmText" value="CONFIDENTIAL"></label>
+        <label><span data-th="หรือใช้รูปโลโก้แทนข้อความ">Or use a logo instead of text</span> <span class="hint">(PNG)</span><input type="file" id="wmImg" accept="image/*"></label>
+        <div class="row">
+          <label><span data-th="สี">Color</span><input type="color" id="wmColor" value="#d92d20"></label>
+          <label><span data-th="รูปแบบ">Layout</span><select id="wmMode"><option value="center" data-th="ตรงกลาง">Center</option><option value="tile" data-th="เต็มหน้า (ซ้ำ)">Tiled</option></select></label>
+        </div>
+        <label><span data-th="ขนาด">Size</span> <span class="hint" id="wmSizeV">60%</span><input type="range" id="wmSize" min="10" max="100" value="60"></label>
+        <label><span data-th="ความทึบ">Opacity</span> <span class="hint" id="wmOpV">25%</span><input type="range" id="wmOp" min="5" max="100" value="25"></label>
+        <label><span data-th="มุมเอียง">Angle</span> <span class="hint" id="wmAngV">45°</span><input type="range" id="wmAng" min="-90" max="90" value="45"></label>
+        <div class="dl">
+          <button type="button" class="btn" id="wmGo" data-th="⬇️ ดาวน์โหลด">⬇️ Download</button>
+          <button type="button" class="btn" id="wmPrintBtn" data-th="🖨️ พิมพ์">🖨️ Print</button>
+          <button type="button" class="btn" id="wmDriveBtn" data-auth hidden data-th="☁️ บันทึกลง Google Drive">☁️ Save to Google Drive</button>
+          <button type="button" class="btn ghost small" id="wmImgClear" data-th="ลบโลโก้">Remove logo</button>
+          <button type="button" class="btn ghost small" id="wmClear" data-th="🗑️ ล้างไฟล์">🗑️ Clear files</button>
+        </div>
+      </div>
+      <div class="preview wm-prev"><canvas id="wmCanvas" hidden></canvas><p class="hint" id="wmEmpty" data-th="ตัวอย่างจะแสดงตรงนี้">Preview appears here</p></div>
+    </div>
+  </section>
+
+  <section id="note" class="card" hidden>
+    <h2><span class="step">📝</span><span data-th="NoteNoi โน้ตแนบเอกสาร">NoteNoi: cover note for documents</span></h2>
+    <p class="hint" data-th="พิมพ์ลงบนโน้ตได้เลย · พิมพ์ออกครึ่งบนของ A4 แล้วตัดตามเส้นประ · ช่องที่เว้นว่างจะไม่ถูกพิมพ์ · ข้อมูลผู้ส่งจำไว้ในเครื่องให้">Type straight onto the note · prints on the top half of an A4 sheet, cut along the dashed line · empty fields are not printed · sender details are remembered on this device</p>
+    <div class="dl">
+      <button type="button" class="btn small" onclick="print()" data-th="🖨️ พิมพ์ / บันทึก PDF">🖨️ Print / Save as PDF</button>
+      <button type="button" class="btn ghost small" id="noteClear" data-th="ล้างข้อความ">Clear message</button>
+    </div>
+    <div class="note-wrap">
+      <div class="note">
+        <header>
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M8 4h24l10 10v30H8z" fill="#0f766e"/>
+            <path d="M32 4v10h10z" fill="#5eead4"/>
+            <path d="M14 22h20M14 29h20M14 36h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="37" cy="37" r="6" fill="#f59e0b"/>
+            <path d="M34.5 37l2 2 3.5-4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <b>Note<span>Noi</span></b>
+        </header>
+        <label class="to"><span data-th="เรียน">To</span><input id="nTo" placeholder="Recipient / reviewer" data-th-ph="ชื่อกรรมการ / ผู้รับเอกสาร"></label>
+        <textarea id="nMsg" aria-label="Message" placeholder="This document is..." data-th-ph="เอกสารฉบับนี้คือ..."></textarea>
+        <div class="from">
+          <input id="nName" aria-label="Sender name" placeholder="Sender name" data-th-ph="ชื่อผู้ส่ง">
+          <input id="nRole" aria-label="Position" placeholder="Position" data-th-ph="ตำแหน่ง">
+          <input id="nCompany" aria-label="Company" placeholder="Company" data-th-ph="บริษัท">
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="env" class="card" hidden>
+    <h2><span class="step">✉️</span><span data-th="พิมพ์หน้าซองจดหมาย">Envelope printer</span></h2>
+    <p class="hint" data-th="เลือกขนาดซองตามเอกสาร · พิมพ์ลงบนตัวซองโดยตรง (ตั้งเครื่องพิมพ์เป็นขนาดเดียวกัน) · ที่อยู่ผู้ส่งจำไว้ในเครื่องให้ · กรอบแสตมป์ไม่ถูกพิมพ์">Pick the envelope that fits your document · print straight onto the envelope (set the printer to the same paper size) · sender address is remembered on this device · the stamp box is not printed</p>
+    <div class="sizes">
+      <label><span data-th="ขนาดซอง">Envelope size</span>
+        <select id="envSize">
+          <option value="220x110" data-th="DL 110×220 มม. · A4 พับ 3">DL 110×220 mm · A4 folded in 3</option>
+          <option value="241x105" data-th="ซองยาว No.9 105×241 มม. · A4 พับ 3">No.9 long 105×241 mm · A4 folded in 3</option>
+          <option value="162x114" data-th="C6 114×162 มม. · A4 พับ 4 / A6">C6 114×162 mm · A4 folded in 4 / A6</option>
+          <option value="229x162" data-th="C5 162×229 มม. · A4 พับครึ่ง / A5">C5 162×229 mm · A4 folded in half / A5</option>
+          <option value="324x229" data-th="C4 229×324 มม. · A4 ไม่พับ">C4 229×324 mm · A4 flat</option>
+          <option value="353x250" data-th="B4 250×353 มม. · เอกสารหนา / ซองขยายข้าง">B4 250×353 mm · thick documents</option>
+          <option value="custom" data-th="กำหนดเอง">Custom</option>
+        </select></label>
+      <label id="envCustom" hidden><span data-th="กว้าง×สูง (มม.)">W×H (mm)</span>
+        <span style="display:flex;gap:6px"><input id="envW" type="number" min="80" max="460" value="220" aria-label="Width mm"><input id="envH" type="number" min="60" max="330" value="110" aria-label="Height mm"></span></label>
+      <button type="button" class="btn small" onclick="print()" data-th="🖨️ พิมพ์ / บันทึก PDF">🖨️ Print / Save as PDF</button>
+      <button type="button" class="btn ghost small" id="envClear" data-th="ล้างผู้รับ">Clear recipient</button>
+    </div>
+    <div class="env-wrap">
+      <div class="env" id="envBox">
+        <div class="efrom"><b data-th="ผู้ส่ง">From</b><textarea id="envFrom" aria-label="Sender address" placeholder="Name, address, postcode" data-th-ph="ชื่อ ที่อยู่ รหัสไปรษณีย์"></textarea></div>
+        <div class="stamp" data-th="ติดแสตมป์">Stamp</div>
+        <div class="eto"><b data-th="กรุณาส่ง">To</b><textarea id="envTo" aria-label="Recipient address" placeholder="Name, address, postcode" data-th-ph="ชื่อ ที่อยู่ รหัสไปรษณีย์"></textarea></div>
+      </div>
+    </div>
+  </section>
+  <section class="card faq" id="faq" style="margin-top:20px">
+    <h2 data-th="คำถามที่พบบ่อย">FAQ</h2>
+    <details><summary data-th="OpenTool ฟรีจริงไหม?">Is OpenTool really free?</summary><p data-th="ฟรีจริง 100% ไม่ต้องสมัครสมาชิก ไม่ต้องผูกบัตร QR ไม่มีลายน้ำ ดาวน์โหลดได้ไม่จำกัด">Yes, 100% free. No sign-up, no credit card, no watermark on your QR codes, unlimited downloads.</p></details>
+    <details><summary data-th="QR Code หมดอายุไหม?">Do the QR codes expire?</summary><p data-th="ไม่หมดอายุ เพราะเป็น QR แบบ static ข้อมูลอยู่ในตัว QR เอง สแกนได้ตลอดไปตราบที่ลิงก์ปลายทางยังใช้งานได้">Never. They are static QR codes: the data lives inside the code itself, so it scans forever as long as the destination link works.</p></details>
+    <details><summary data-th="ใส่ลายน้ำ PDF ฟรีได้ไหม?">Can I watermark a PDF for free?</summary><p data-th="ได้ ใส่ข้อความหรือโลโก้ทับทุกหน้าของ PDF หรือรูปภาพ ปรับขนาด ความทึบ มุมเอียง แล้วดาวน์โหลดได้ทันที">Yes. Add text or a logo over every page of a PDF or image, adjust size, opacity and angle, then download.</p></details>
+    <details><summary data-th="ไฟล์ของฉันถูกอัปโหลดไปไหนไหม?">Are my files uploaded anywhere?</summary><p data-th="ไม่ ทุกอย่างทำงานในเบราว์เซอร์ของคุณ เราไม่มีเซิร์ฟเวอร์ จึงไม่มีการเก็บข้อมูลใด ๆ">No. Everything runs in your browser. There is no server, so nothing is collected or stored.</p></details>
+  </section>
+</main>
+<div id="wmPrint"></div>
+<dialog id="folderDlg" aria-labelledby="fdTitle">
+  <div class="fd-head"><b id="fdTitle" data-th="เลือกโฟลเดอร์เก็บไฟล์">Choose where to save</b><button type="button" class="fd-x" id="fdClose" aria-label="Close">✕</button></div>
+  <div class="fd-list" id="fdList"></div>
+  <form class="fd-new" id="fdNew"><input id="fdName" required placeholder="New folder name" data-th-ph="ชื่อโฟลเดอร์ใหม่"><button class="btn small" data-th="+ สร้าง">+ Create</button></form>
+  <div class="fd-foot"><span class="hint" data-th="แสดงเฉพาะโฟลเดอร์ที่สร้างหรือเคยเลือกผ่าน OpenTool">Only folders made or picked through OpenTool are listed</span><button type="button" id="fdBrowse" data-th="หาโฟลเดอร์อื่นใน Drive…">Find another folder…</button></div>
+</dialog>
+<footer><span data-th="ทำขึ้นด้วยความหงุดหงิดใส่ค่า subscription 🙃<br>ทุกอย่างรันในเบราว์เซอร์คุณ 100% ไม่เก็บ data ไม่ขาย data เพราะไม่มี server ให้เก็บตั้งแต่แรก">Made out of frustration with subscriptions 🙃<br>Everything runs 100% in your browser. No data stored, no data sold, because there's no server to store it on.</span><br><a href="privacy.html" style="color:inherit">Privacy Policy</a></footer>
+
+<script>
+const $ = s => document.querySelector(s);
+
+// i18n: English is the default; Thai lives in data-th / data-th-ph (static) or [en, th] pairs / L() (JS)
+let lang = 'en';
+try { lang = localStorage.lang === 'th' ? 'th' : 'en'; } catch {}
+const tr = x => Array.isArray(x) ? x[lang === 'th' ? 1 : 0] : x;
+const L = (en, th) => lang === 'th' ? th : en;
+const langHooks = [];
+function applyLang(l) {
+  lang = l; try { localStorage.lang = l; } catch {}
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-th]').forEach(el => { el.dataset.en ??= el.innerHTML; el.innerHTML = l === 'th' ? el.dataset.th : el.dataset.en; });
+  document.querySelectorAll('[data-th-ph]').forEach(el => { el.dataset.enPh ??= el.placeholder; el.placeholder = l === 'th' ? el.dataset.thPh : el.dataset.enPh; });
+  document.querySelectorAll('#langSeg button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+  langHooks.forEach(f => f());
+}
+$('#langSeg').onclick = e => { const b = e.target.closest('button'); if (b) applyLang(b.dataset.l); };
+
+const THEMES = { warm: ['#faf9f5', '#d97757', 'Warm'], dark: ['#262624', '#d97757', 'Dark'], neon: ['#0a0a12', '#22d3ee', 'Neon'], mono: ['#ffffff', '#000000', 'Mono'], pastel: ['#f5f3ff', '#6d28d9', 'Pastel'] };
+function setTheme(t) {
+  document.documentElement.dataset.theme = t;
+  document.querySelectorAll('#themes button[data-t]').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  try { localStorage.theme = t; } catch {}
+}
+$('#themes').insertAdjacentHTML('beforeend', Object.entries(THEMES).map(([k, [bg, ac, name]]) =>
+  `<button type="button" data-t="${k}" title="${name}" aria-label="${name} theme" style="background:linear-gradient(135deg,${bg} 50%,${ac} 50%)"></button>`).join(''));
+$('#themes').onclick = e => { const b = e.target.closest('button[data-t]'); if (b) setTheme(b.dataset.t); };
+document.querySelectorAll('#themes button[data-t]').forEach(b => b.classList.toggle('on', b.dataset.t === document.documentElement.dataset.theme));
+const enc = encodeURIComponent;
+const q = (base, params) => { const s = Object.entries(params).filter(([, v]) => v).map(([k, v]) => k + '=' + enc(v)).join('&'); return s ? base + '?' + s : base; };
+const wifiEsc = s => s.replace(/([\\;,:"])/g, '\\$1');
+const icalDate = s => s ? s.replace(/[-:]/g, '') + '00' : '';
+const waNum = s => s.replace(/\D/g, '').replace(/^0/, '66');
+// vCard/iCal text values: , ; \ and newlines must be escaped or scanners split fields wrong
+const vEsc = s => s.replace(/([\\,;])/g, '\\$1').replace(/\n/g, '\\n');
+console.assert(vEsc('a,b;c\\\nd') === 'a\\,b\\;c\\\\\\nd', 'vEsc broken');
+const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+
+function crc16(s) {
+  let c = 0xFFFF;
+  for (const ch of s) { c ^= ch.charCodeAt(0) << 8; for (let i = 0; i < 8; i++) c = (c & 0x8000 ? (c << 1) ^ 0x1021 : c << 1) & 0xFFFF; }
+  return c.toString(16).toUpperCase().padStart(4, '0');
+}
+// EMVCo PromptPay payload: phone (01), national/tax ID (02), e-wallet (03)
+function promptpay(id, amount) {
+  const f = (tag, v) => tag + String(v.length).padStart(2, '0') + v;
+  id = id.replace(/\D/g, '');
+  const acc = id.length >= 15 ? f('03', id) : id.length >= 13 ? f('02', id) : f('01', ('0000000000000' + id.replace(/^0/, '66')).slice(-13));
+  const amt = parseFloat(amount) > 0 ? parseFloat(amount).toFixed(2) : '';
+  const p = f('00', '01') + f('01', amt ? '12' : '11') + f('29', f('00', 'A000000677010111') + acc) + f('58', 'TH') + f('53', '764') + (amt ? f('54', amt) : '') + '6304';
+  return p + crc16(p);
+}
+console.assert(promptpay('000-000-0000') === '00020101021129370016A000000677010111011300660000000005802TH530376463048956', 'promptpay payload broken');
+
+const TYPES = {
+  url: { icon: '🔗', label: 'Website', fields: [{ id: 'url', label: ['Link (URL)', 'ลิงก์ (URL)'], ph: 'https://example.com', req: 1 }],
+    build: v => /^[a-z][\w+.-]*:/i.test(v.url) ? v.url : 'https://' + v.url },
+  file: { icon: '📁', label: 'File', fields: [{ type: 'drive' },
+      { id: 'url', label: ['File link (filled in after upload)', 'ลิงก์ไฟล์ (ได้อัตโนมัติหลังอัปโหลด)'], ph: 'https://drive.google.com/...', req: 1 }],
+    build: v => v.url },
+  text: { icon: '📝', label: 'Text', fields: [{ id: 'text', label: ['Text', 'ข้อความ'], type: 'area', ph: ['Type your text...', 'พิมพ์ข้อความที่ต้องการ...'], req: 1 }],
+    build: v => v.text },
+  wifi: { icon: '📶', label: 'Wi-Fi', fields: [
+      { id: 'ssid', label: ['Wi-Fi name (SSID)', 'ชื่อ Wi-Fi (SSID)'], req: 1 },
+      { id: 'pass', label: ['Password', 'รหัสผ่าน'] },
+      { id: 'enc', label: ['Security', 'ความปลอดภัย'], options: [['WPA', 'WPA/WPA2/WPA3'], ['WEP', 'WEP'], ['nopass', ['No password', 'ไม่มีรหัสผ่าน']]] },
+      { id: 'hidden', label: ['Hidden network', 'เป็นเครือข่ายที่ซ่อนอยู่'], type: 'check' }],
+    build: v => `WIFI:T:${v.enc};S:${wifiEsc(v.ssid)};${v.enc !== 'nopass' ? `P:${wifiEsc(v.pass)};` : ''}${v.hidden ? 'H:true;' : ''};` },
+  promptpay: { icon: '💸', label: 'PromptPay', fields: [
+      { id: 'id', label: ['Phone / National ID / e-Wallet ID', 'เบอร์มือถือ / เลขบัตรประชาชน / e-Wallet ID'], ph: '0812345678', req: 1 },
+      { id: 'amount', label: ['Amount (THB), leave blank to let the payer enter it', 'จำนวนเงิน (บาท) เว้นว่างให้ผู้จ่ายกรอกเอง'], type: 'number', ph: '0.00' }],
+    build: v => promptpay(v.id, v.amount) },
+  email: { icon: '✉️', label: 'Email', fields: [
+      { id: 'to', label: ['To', 'ส่งถึง'], type: 'email', ph: 'name@example.com', req: 1 },
+      { id: 'subject', label: ['Subject', 'หัวเรื่อง'] },
+      { id: 'body', label: ['Message', 'ข้อความ'], type: 'area' }],
+    build: v => q('mailto:' + v.to, { subject: v.subject, body: v.body }) },
+  phone: { icon: '📞', label: 'Call', fields: [{ id: 'tel', label: ['Phone number', 'เบอร์โทรศัพท์'], type: 'tel', ph: '0812345678', req: 1 }],
+    build: v => 'tel:' + v.tel.replace(/[^\d+]/g, '') },
+  sms: { icon: '💬', label: 'SMS', fields: [
+      { id: 'tel', label: ['Recipient number', 'เบอร์ผู้รับ'], type: 'tel', req: 1 },
+      { id: 'msg', label: ['Message', 'ข้อความ'], type: 'area' }],
+    build: v => `SMSTO:${v.tel}:${v.msg}` },
+  whatsapp: { icon: '🟢', label: 'WhatsApp', fields: [
+      { id: 'tel', label: ['WhatsApp number', 'เบอร์ WhatsApp'], type: 'tel', ph: '0812345678', req: 1 },
+      { id: 'msg', label: ['Starting message', 'ข้อความเริ่มต้น'], type: 'area' }],
+    build: v => q('https://wa.me/' + waNum(v.tel), { text: v.msg }) },
+  line: { icon: '💚', label: 'LINE', fields: [{ id: 'lid', label: ['LINE ID or @Official Account', 'LINE ID (ส่วนตัว) หรือ @Official Account'], ph: '@yourshop', req: 1 }],
+    build: v => 'https://line.me/R/ti/p/' + (v.lid.startsWith('@') ? enc(v.lid) : '~' + enc(v.lid)) },
+  vcard: { icon: '👤', label: 'vCard', fields: [
+      { id: 'first', label: ['First name', 'ชื่อ'], req: 1 }, { id: 'last', label: ['Last name', 'นามสกุล'] },
+      { id: 'tel', label: ['Phone', 'เบอร์โทร'], type: 'tel' }, { id: 'email', label: ['Email', 'อีเมล'], type: 'email' },
+      { id: 'org', label: ['Company', 'บริษัท/องค์กร'] }, { id: 'title', label: ['Job title', 'ตำแหน่ง'] },
+      { id: 'url', label: ['Website', 'เว็บไซต์'] }, { id: 'adr', label: ['Address', 'ที่อยู่'], type: 'area' }],
+    build: v => ['BEGIN:VCARD', 'VERSION:3.0', `N:${vEsc(v.last)};${vEsc(v.first)}`, 'FN:' + vEsc(`${v.first} ${v.last}`.trim()),
+      v.org && 'ORG:' + vEsc(v.org), v.title && 'TITLE:' + vEsc(v.title), v.tel && 'TEL:' + v.tel, v.email && 'EMAIL:' + v.email,
+      v.url && 'URL:' + v.url, v.adr && 'ADR:;;' + vEsc(v.adr), 'END:VCARD'].filter(Boolean).join('\n') },
+  location: { icon: '📍', label: 'Maps', fields: [{ id: 'place', label: ['Place name or coordinates (lat,lng)', 'ชื่อสถานที่ หรือ พิกัด (lat,lng)'], ph: '13.7563,100.5018', req: 1 }],
+    build: v => 'https://www.google.com/maps/search/?api=1&query=' + enc(v.place) },
+  event: { icon: '📅', label: 'Event', fields: [
+      { id: 'title', label: ['Event name', 'ชื่อกิจกรรม'], req: 1 },
+      { id: 'start', label: ['Starts', 'เริ่ม'], type: 'datetime-local', req: 1 },
+      { id: 'end', label: ['Ends', 'สิ้นสุด'], type: 'datetime-local' },
+      { id: 'loc', label: ['Location', 'สถานที่'] }, { id: 'desc', label: ['Details', 'รายละเอียด'], type: 'area' }],
+    build: v => ['BEGIN:VCALENDAR', 'VERSION:2.0', 'BEGIN:VEVENT', 'SUMMARY:' + vEsc(v.title), 'DTSTART:' + icalDate(v.start), v.end && 'DTEND:' + icalDate(v.end),
+      v.loc && 'LOCATION:' + vEsc(v.loc), v.desc && 'DESCRIPTION:' + vEsc(v.desc), 'END:VEVENT', 'END:VCALENDAR'].filter(Boolean).join('\n') },
+};
+
+// ---- File → Google Drive (user's own) → public link → QR ----
+const GOOGLE = { clientId: '789016772081-ootndr6pagabb4pppllam1qdfvav2sv8.apps.googleusercontent.com', apiKey: 'AIzaSyBgonDcnoF_RVLbIbJze4fSt1RIhlrLwc8', appId: '789016772081' };
+const API = 'https://www.googleapis.com/drive/v3/files', UPLOAD = 'https://www.googleapis.com/upload/drive/v3/files';
+const ROOT = { id: 'root', name: 'My Drive' };
+const DRIVE = 'https://www.googleapis.com/auth/drive.file';
+let token = '', tokenExp = 0, pending = null, status = '', folder = ROOT, user = null;
+try { folder = JSON.parse(localStorage.driveFolder) || ROOT; } catch {}
+// ponytail: "signed in" = profile remembered in this browser; the Drive token lives in memory only and is
+// re-fetched (login_hint, no consent screen) on the first Drive action after a reload
+try { user = JSON.parse(localStorage.user || 'null'); } catch {}
+const driveReady = () => GOOGLE.clientId && location.protocol !== 'file:'; // OAuth refuses file:// origins
+
+function login() {
+  return new Promise((ok, fail) => {
+    if (!window.google?.accounts) throw new Error(L('Google Sign-In failed to load, try refreshing', 'โหลด Google Sign-In ไม่สำเร็จ ลองรีเฟรช'));
+    // drive.file = only files this app creates or the user picks in Picker, nothing else in their Drive
+    google.accounts.oauth2.initTokenClient({
+      client_id: GOOGLE.clientId, scope: 'openid email profile ' + DRIVE,
+      login_hint: user?.email || '', prompt: user ? '' : 'select_account',
+      callback: async r => {
+        if (r.error) return fail(new Error(r.error));
+        token = r.access_token; tokenExp = Date.now() + (r.expires_in - 60) * 1000;
+        if (!google.accounts.oauth2.hasGrantedAllScopes(r, DRIVE))
+          alert(L("Google Drive access was not allowed, so saving to Drive won't work. Sign out, sign in again and tick the Google Drive box.", 'ไม่ได้อนุญาตให้เข้าถึง Google Drive จึงบันทึกลง Drive ไม่ได้ ออกจากระบบแล้วเข้าใหม่ และติ๊กช่อง Google Drive ด้วย'));
+        try {
+          const u = await (await fetch('https://www.googleapis.com/oauth2/v3/userinfo', { headers: { Authorization: 'Bearer ' + token } })).json();
+          setUser({ name: u.name || u.email, email: u.email, picture: u.picture });
+        } catch { setUser(user || { name: 'Google', email: '' }); }
+        renderDrive(); ok(token);
+      },
+      error_callback: e => fail(new Error(e.type === 'popup_closed' ? L('Login window was closed', 'ปิดหน้าต่าง login ไปก่อน') : e.message || e.type)),
+    }).requestAccessToken();
+  });
+}
+const auth = () => token && Date.now() < tokenExp ? Promise.resolve(token) : login();
+
+async function gfetch(url, body, headers = {}) {
+  const r = await fetch(url, { method: 'POST', body: JSON.stringify(body),
+    headers: { Authorization: 'Bearer ' + await auth(), 'Content-Type': 'application/json', ...headers } });
+  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error?.message || 'HTTP ' + r.status);
+  return r;
+}
+
+function setFolder(f) { folder = f; try { localStorage.driveFolder = JSON.stringify(f); } catch {} renderDrive(); renderAcct(); }
+function setUser(u) {
+  user = u; try { u ? localStorage.user = JSON.stringify(u) : localStorage.removeItem('user'); } catch {}
+  renderAcct(); renderTypes();
+  document.querySelectorAll('[data-auth]').forEach(el => el.hidden = !user);
+  if (!user && cur === 'file') pick('url');
+}
+const avatar = u => u.picture ? `<img class="avatar" src="${esc(u.picture)}" alt="" referrerpolicy="no-referrer">` : `<span class="avatar">${esc((u.name || '?')[0].toUpperCase())}</span>`;
+function renderAcct() {
+  $('#acctBtn').innerHTML = user ? avatar(user) : `<span class="btn small">👤 ${L('Sign in', 'เข้าสู่ระบบ')}</span>`;
+  $('#acctTop').innerHTML = user ? `<div class="who">${avatar(user)}<div><b>${esc(user.name)}</b><small>${esc(user.email)}</small></div></div>
+    <div class="mrow"><span>📁 ${L('Drive folder', 'โฟลเดอร์ใน Drive')}</span><b>${esc(folder.name)}</b></div>
+    <button type="button" class="btn ghost small" data-act="pick">📂 ${L('Change folder', 'เปลี่ยนโฟลเดอร์')}</button>`
+    : `<p class="hint" style="margin:0">${L('Every tool is free without an account. Sign in with Google to also save files to your own Google Drive.', 'ทุกเครื่องมือใช้ฟรีได้เลยไม่ต้องสมัคร เข้าสู่ระบบด้วย Google เพื่อบันทึกไฟล์ลง Google Drive ของคุณเองได้ด้วย')}</p>`;
+  $('#acctBottom').innerHTML = user ? `<button type="button" class="btn ghost small" data-act="logout">↪ ${L('Sign out', 'ออกจากระบบ')}</button>`
+    : `<button type="button" class="btn small" data-act="login">🔐 ${L('Sign in with Google', 'เข้าสู่ระบบด้วย Google')}</button>`;
+}
+// close the account menu on any click outside it
+addEventListener('click', e => { if (!$('#acct').contains(e.target)) $('#acct').open = false; });
+function setStatus(s) { status = s; renderDrive(); }
+function renderDrive() { const d = $('#drive'); if (d) d.innerHTML = driveHtml(); }
+const driveHtml = () => `
+  <div class="drive-bar"><span>📁 ${L('Saving to', 'เก็บที่')} <b>${esc(folder.name)}</b> <span class="hint">${L('(change it in the account menu ↗)', '(เปลี่ยนได้ที่เมนูบัญชีมุมขวาบน ↗)')}</span></span>
+    ${pending && !token ? `<button type="button" class="btn small" data-act="login">🔐 ${L('Continue with Google', 'ดำเนินการต่อด้วย Google')}</button>` : ''}</div>
+  <label class="drop">📤 ${L('Drop a file here or click to choose', 'ลากไฟล์มาวางตรงนี้ หรือคลิกเพื่อเลือก')}<br><span class="hint">${L('The file goes to your own Google Drive and is shared as "anyone with the link"', 'ไฟล์ไปอยู่ใน Google Drive ของคุณเอง แล้วเปิดลิงก์ให้ทุกคนดูได้')}</span><input type="file" id="dropFile" hidden></label>
+  <p class="hint">${esc(status)}</p>`;
+
+// resumable: works for big files and lets XHR report progress. Uploads stay private unless the caller shares them.
+async function driveUpload(blob, name, stat) {
+  stat(`⏳ ${L('Preparing upload', 'เตรียมอัปโหลด')} ${name}...`);
+  const init = await gfetch(UPLOAD + '?uploadType=resumable&fields=id,webViewLink', { name, parents: [folder.id] },
+    { 'X-Upload-Content-Type': blob.type || 'application/octet-stream' });
+  return new Promise((ok, fail) => {
+    const x = new XMLHttpRequest();
+    x.open('PUT', init.headers.get('Location'));
+    x.upload.onprogress = e => e.total && stat(`⏳ ${L('Uploading', 'อัปโหลด')} ${name} ${Math.round(e.loaded / e.total * 100)}%`);
+    x.onload = () => x.status < 300 ? ok(JSON.parse(x.response)) : fail(new Error(`${L('Upload failed', 'อัปโหลดไม่สำเร็จ')} (HTTP ${x.status})`));
+    x.onerror = () => fail(new Error(L('Connection lost during upload', 'เน็ตหลุดระหว่างอัปโหลด')));
+    x.send(blob);
+  });
+}
+// Document tools → Drive: log in first (the popup needs the click), then build, then upload each file privately
+async function driveSaveAll(build, el) {
+  if (!driveReady()) throw new Error(L('Google Drive only works on the live site (http/https)', 'Google Drive ใช้ได้เฉพาะบนเว็บจริง (http/https)'));
+  await auth();
+  const files = await build(); if (!files) return;
+  const links = [];
+  for (const [blob, name] of files) {
+    const m = await driveUpload(blob, name, t => el.textContent = t);
+    links.push(`<a href="${esc(m.webViewLink || `https://drive.google.com/file/d/${m.id}/view`)}" target="_blank" rel="noopener">${esc(name)}</a>`);
+  }
+  el.innerHTML = `✅ ${L('Saved to Google Drive', 'บันทึกลง Google Drive แล้ว')} (📁 ${esc(folder.name)}, ${L('only you can see it', 'เห็นได้เฉพาะคุณ')}): ${links.join(', ')}`;
+}
+
+async function upload(file) {
+  pending = null;
+  const meta = await driveUpload(file, file.name, setStatus);
+  let note = L('✅ Uploaded, anyone with the link can open it', '✅ อัปโหลดแล้ว ใครมีลิงก์ก็เปิดได้');
+  try { await gfetch(`${API}/${meta.id}/permissions`, { role: 'reader', type: 'anyone' }); }
+  catch (e) { note = L(`⚠️ Uploaded, but couldn't make it public (${e.message}), others won't be able to open it`, `⚠️ อัปโหลดแล้ว แต่ตั้งเป็นสาธารณะไม่ได้ (${e.message}) คนอื่นจะเปิดไม่ได้`); } // e.g. Workspace admin blocks public sharing
+  if (cur !== 'file') pick('file');
+  $('#fields [name=url]').value = meta.webViewLink || `https://drive.google.com/file/d/${meta.id}/view`;
+  setStatus(`${note} · ${file.name}`);
+  schedule();
+}
+
+async function pickFolder() {
+  await auth();
+  await new Promise((ok, fail) => window.gapi ? gapi.load('picker', { callback: ok, onerror: fail }) : fail(new Error(L('Google Picker failed to load', 'โหลด Google Picker ไม่สำเร็จ'))));
+  const P = google.picker;
+  // setAppId makes Picker grant drive.file access to the chosen folder so we can upload into it
+  new P.PickerBuilder()
+    .addView(new P.DocsView(P.ViewId.FOLDERS).setIncludeFolders(true).setSelectFolderEnabled(true).setMimeTypes('application/vnd.google-apps.folder'))
+    .setOAuthToken(token).setDeveloperKey(GOOGLE.apiKey).setAppId(GOOGLE.appId).setLocale(lang).setTitle(L('Choose a folder for your files', 'เลือกโฟลเดอร์เก็บไฟล์'))
+    .setCallback(d => d.action === P.Action.PICKED && setFolder({ id: d.docs[0].id, name: d.docs[0].name }))
+    .build().setVisible(true);
+}
+
+// Our own folder chooser. drive.file only lets us see folders this app created or the user picked before,
+// so Google's Picker stays as the "Find another folder" fallback for anything else in their Drive.
+const FOLDER = 'application/vnd.google-apps.folder';
+async function openFolders() {
+  await auth(); // first, while we still have the click (login popup)
+  $('#acct').open = false;
+  const list = $('#fdList');
+  list.innerHTML = `<p class="hint" style="padding:10px 12px">⏳ ${L('Loading folders…', 'กำลังโหลดโฟลเดอร์…')}</p>`;
+  $('#folderDlg').showModal();
+  const r = await fetch(API + '?' + new URLSearchParams({ q: `mimeType='${FOLDER}' and trashed=false`, fields: 'files(id,name,modifiedTime)', orderBy: 'modifiedTime desc', pageSize: 100 }),
+    { headers: { Authorization: 'Bearer ' + token } });
+  if (!r.ok) { $('#folderDlg').close(); throw new Error((await r.json().catch(() => ({}))).error?.message || 'HTTP ' + r.status); }
+  const { files = [] } = await r.json();
+  list.innerHTML = [ROOT, ...files].map(f => `<button type="button" data-id="${esc(f.id)}" data-name="${esc(f.name)}" class="${f.id === folder.id ? 'on' : ''}">
+    <span>${f.id === 'root' ? '🏠' : '📁'}</span><span>${esc(f.name)}${f.modifiedTime ? `<small>${L('Modified', 'แก้ไขล่าสุด')} ${new Date(f.modifiedTime).toLocaleDateString(lang === 'th' ? 'th-TH' : 'en-GB')}</small>` : ''}</span>${f.id === folder.id ? '<span class="ck">✓</span>' : ''}</button>`).join('')
+    + (files.length ? '' : `<p class="hint" style="padding:4px 12px">${L('No folders yet. Create one below.', 'ยังไม่มีโฟลเดอร์ สร้างใหม่ได้ด้านล่าง')}</p>`);
+}
+$('#fdList').onclick = e => { const b = e.target.closest('button'); if (b) { setFolder({ id: b.dataset.id, name: b.dataset.name }); $('#folderDlg').close(); } };
+$('#fdNew').onsubmit = e => {
+  e.preventDefault();
+  const name = $('#fdName').value.trim();
+  run(async () => {
+    setFolder(await (await gfetch(API + '?fields=id,name', { name, mimeType: FOLDER, parents: ['root'] })).json());
+    $('#fdName').value = ''; $('#folderDlg').close();
+  });
+};
+$('#fdBrowse').onclick = () => { $('#folderDlg').close(); run(pickFolder); };
+$('#fdClose').onclick = () => $('#folderDlg').close();
+$('#folderDlg').onclick = e => { if (e.target.id === 'folderDlg') e.target.close(); }; // click on the backdrop
+
+const ACTS = {
+  login: async () => {
+    if (!driveReady()) throw new Error(L('Google sign-in only works on the website https://opentool.netlify.app, not when the file is opened straight from your computer.', 'เข้าสู่ระบบ Google ได้เฉพาะบนเว็บ https://opentool.netlify.app เท่านั้น เปิดไฟล์จากในเครื่องโดยตรงจะใช้ไม่ได้'));
+    await login(); if (pending) await upload(pending);
+  },
+  pick: openFolders,
+  logout: () => { // revoke drops folder grants too
+    if (token) google.accounts.oauth2.revoke(token, () => {});
+    token = ''; status = ''; pending = null; $('#acct').open = false; setUser(null); setFolder(ROOT);
+  },
+};
+async function run(fn, ...a) {
+  try { await fn(...a); }
+  catch (e) { const m = '❌ ' + (e.message || e); $('#drive')?.offsetParent ? setStatus(m) : alert(m); }
+}
+
+function takeFile(f) {
+  if (!f) return;
+  if (!driveReady()) return setStatus(L('⚠️ Google upload is not available here', '⚠️ ยังใช้อัปโหลด Google ที่นี่ไม่ได้'));
+  if (!token) { pending = f; return setStatus(L(`📎 ${f.name} is ready, press Continue with Google to upload it`, `📎 ${f.name} พร้อมแล้ว กด "ดำเนินการต่อด้วย Google" เพื่ออัปโหลด`)); }
+  run(upload, f);
+}
+
+addEventListener('click', e => { const a = e.target.closest('[data-act]'); if (a) run(ACTS[a.dataset.act]); });
+$('#fields').addEventListener('change', e => { if (e.target.id === 'dropFile') takeFile(e.target.files[0]); });
+// drop a file anywhere on the page; leave <input type=file> and text drags alone
+addEventListener('dragover', e => { if (e.dataTransfer.types.includes('Files') && e.target.type !== 'file') e.preventDefault(); });
+addEventListener('drop', e => {
+  if (e.target.type === 'file' || !e.dataTransfer.files.length) return;
+  e.preventDefault();
+  if (!$('#note').hidden || !$('#env').hidden) return;
+  if (!$('#pdf').hidden) return pdfAdd(e.dataTransfer.files);
+  if (!$('#wm').hidden) return wmAdd(e.dataTransfer.files);
+  if (!user) return; // File → Drive QR is for signed-in users only
+  if (!$('#result').hidden) goHome();
+  if (cur !== 'file') pick('file');
+  takeFile(e.dataTransfer.files[0]);
+});
+
+const PRESETS = [ // dots, corner square, corner dot, background
+  ['#1e1b4b', '#6d28d9', '#db2777', '#ffffff'], ['#000000', '#000000', '#000000', '#ffffff'],
+  ['#0f766e', '#0d9488', '#f59e0b', '#ffffff'], ['#1d4ed8', '#1e40af', '#ef4444', '#eff6ff'],
+  ['#be185d', '#9d174d', '#f97316', '#fff1f2'], ['#166534', '#15803d', '#65a30d', '#f0fdf4'],
+  ['#ffffff', '#facc15', '#facc15', '#111827'], ['#7c2d12', '#c2410c', '#ea580c', '#fff7ed'],
+];
+
+let cur = 'url', logo = null, qr = null, timer;
+
+const formValues = () => Object.fromEntries([...new FormData($('#form'))].map(([k, x]) => [k, typeof x === 'string' ? x.trim() : x]));
+
+// rebuild instead of qr.update(): update() deep-merges and would keep a stale gradient/logo
+function renderLive() {
+  let data = 'QR Code Preview';
+  if ($('#form').checkValidity()) data = TYPES[cur].build(formValues());
+  try {
+    const live = new QRCodeStyling(options(data, 300));
+    $('#live').innerHTML = '';
+    live.append($('#live'));
+  } catch { /* too long for a QR: keep the last preview */ }
+}
+function schedule() { clearTimeout(timer); timer = setTimeout(renderLive, 80); }
+
+const fieldHtml = f => {
+  if (f.type === 'drive') return `<div id="drive">${driveHtml()}</div>`;
+  const a = `name="${f.id}" ${f.req ? 'required' : ''} placeholder="${tr(f.ph) || ''}"`;
+  if (f.type === 'check') return `<label class="check"><input type="checkbox" name="${f.id}">${tr(f.label)}</label>`;
+  const ctl = f.type === 'area' ? `<textarea ${a} rows="3"></textarea>`
+    : f.options ? `<select name="${f.id}">${f.options.map(([v, t]) => `<option value="${v}">${tr(t)}</option>`).join('')}</select>`
+    : `<input type="${f.type || 'text'}" ${a} ${f.type === 'number' ? 'step="0.01" min="0"' : ''}>`;
+  return `<label>${tr(f.label)}${f.req ? ' <b>*</b>' : ''}${ctl}</label>`;
+};
+
+function pick(t) {
+  cur = t;
+  document.querySelectorAll('.types button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  $('#fields').innerHTML = TYPES[t].fields.map(fieldHtml).join('');
+  schedule();
+}
+$('#home').addEventListener('input', schedule);
+$('#home').addEventListener('change', schedule);
+langHooks.push(() => { // re-render field labels in the new language, keep what was typed
+  const typed = [...new FormData($('#form'))];
+  pick(cur);
+  for (const [k, v] of typed) { const el = $(`#form [name="${k}"]`); if (el) el.type === 'checkbox' ? el.checked = true : el.value = v; }
+});
+
+function renderTypes() { // the File type uploads to Drive, so it only shows when signed in
+  $('#types').innerHTML = Object.entries(TYPES).filter(([k]) => k !== 'file' || (user && driveReady()))
+    .map(([k, t]) => `<button type="button" data-t="${k}" class="${k === cur ? 'on' : ''}"><span>${t.icon}</span>${t.label}</button>`).join('');
+}
+renderTypes();
+$('#types').onclick = e => { const b = e.target.closest('button'); if (b) pick(b.dataset.t); };
+pick(cur);
+
+$('#swatches').innerHTML = PRESETS.map((p, i) => `<button type="button" data-i="${i}" title="Preset ${i + 1}" style="background:linear-gradient(135deg,${p[0]} 50%,${p[2]} 50%)"></button>`).join('');
+$('#swatches').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  [$('#c1').value, $('#csColor').value, $('#cdColor').value, $('#bg').value] = PRESETS[b.dataset.i];
+  schedule();
+};
+$('#style').onsubmit = e => e.preventDefault();
+$('#style').onreset = () => setTimeout(() => { // reset fires before fields are restored
+  logo = null;
+  $('#gradBox').hidden = true;
+  ['logoSize', 'size', 'margin'].forEach(id => $('#' + id).dispatchEvent(new Event('input')));
+  schedule();
+});
+
+$('#grad').onchange = e => $('#gradBox').hidden = !e.target.checked;
+for (const [id, unit, mul] of [['logoSize', '%', 100], ['size', ' px', 1], ['margin', ' px', 1]])
+  $('#' + id).oninput = e => $('#' + id + 'V').textContent = Math.round(e.target.value * mul) + unit;
+$('#logo').onchange = e => {
+  const file = e.target.files[0]; if (!file) return;
+  const r = new FileReader(); r.onload = () => { logo = r.result; $('#ecl').value = 'H'; schedule(); }; r.readAsDataURL(file);
+};
+$('#logoClear').onclick = () => { logo = null; $('#logo').value = ''; schedule(); };
+
+// qr-code-styling feeds chars as single bytes, so pre-encode to UTF-8 for Thai text
+const utf8 = s => String.fromCharCode(...new TextEncoder().encode(s));
+
+function options(data, size = +$('#size').value) {
+  const color = $('#grad').checked
+    ? { gradient: { type: $('#gradType').value, rotation: Math.PI / 4, colorStops: [{ offset: 0, color: $('#c1').value }, { offset: 1, color: $('#c2').value }] } }
+    : { color: $('#c1').value };
+  return {
+    width: size, height: size, data: utf8(data), margin: +$('#margin').value, image: logo || '',
+    qrOptions: { errorCorrectionLevel: $('#ecl').value },
+    dotsOptions: { type: $('#dotType').value, ...color },
+    backgroundOptions: { color: $('#transparent').checked ? 'transparent' : $('#bg').value },
+    cornersSquareOptions: { type: $('#csType').value, color: $('#csColor').value },
+    cornersDotOptions: { type: $('#cdType').value, color: $('#cdColor').value },
+    imageOptions: { crossOrigin: 'anonymous', margin: 6, imageSize: +$('#logoSize').value, hideBackgroundDots: true },
+  };
+}
+
+$('#form').onsubmit = e => {
+  e.preventDefault();
+  if (!e.target.reportValidity()) return;
+  const data = TYPES[cur].build(formValues());
+  try {
+    qr = new QRCodeStyling(options(data));
+    $('#preview').innerHTML = '';
+    qr.append($('#preview'));
+  } catch {
+    return alert(L('Too much data for one QR code 😵 Shorten the text or lower Error correction under Advanced', 'ข้อมูลเยอะเกิน QR รับไม่ไหวละ 😵 ลดข้อความลงหน่อย หรือลด Error correction ใน Advanced'));
+  }
+  $('#resultType').textContent = TYPES[cur].icon + ' ' + TYPES[cur].label;
+  $('#content').textContent = data;
+  $('#home').hidden = true;
+  $('#result').hidden = false;
+  scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+document.querySelector('.dl').onclick = e => {
+  const b = e.target.closest('button');
+  if (!b || !qr) return;
+  const ext = b.dataset.ext;
+  // JPEG has no alpha: a transparent canvas turns black, so flatten onto the chosen background
+  const out = ext === 'jpeg' && $('#transparent').checked
+    ? new QRCodeStyling({ ...options($('#content').textContent), backgroundOptions: { color: $('#bg').value } })
+    : qr;
+  out.download({ name: 'qrcode-' + cur, extension: ext });
+};
+
+const goHome = () => {
+  $('#result').hidden = true;
+  $('#home').hidden = false;
+  scrollTo({ top: 0, behavior: 'smooth' });
+};
+$('#edit').onclick = goHome; // keeps data and style for tweaking
+$('#again').onclick = () => { $('#form').reset(); schedule(); goHome(); };
+</script>
+
+<script>
+// PDF tools: pdf.js renders/reads, pdf-lib writes; both lazy-loaded so the QR page stays light
+const CDN = 'https://cdnjs.cloudflare.com/ajax/libs/', libs = {};
+const lib = u => libs[u] ||= new Promise((ok, no) => document.head.append(Object.assign(document.createElement('script'),
+  { src: CDN + u, onload: ok, onerror: () => { delete libs[u]; no(new Error(L('Could not load a library, check your connection and retry', 'โหลดไลบรารีไม่ได้ เช็คเน็ตแล้วลองใหม่'))); } })));
+const pdfjs = () => lib('pdf.js/3.11.174/pdf.min.js').then(() => (pdfjsLib.GlobalWorkerOptions.workerSrc = CDN + 'pdf.js/3.11.174/pdf.worker.min.js', pdfjsLib));
+const pdflib = () => lib('pdf-lib/1.17.1/pdf-lib.min.js').then(() => PDFLib);
+const openPdf = async bytes => (await pdfjs()).getDocument({ data: bytes.slice() }).promise; // pdf.js detaches the buffer it gets
+const isPdf = f => f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
+const pdfErr = (f, e) => `❌ ${f.name}: ${e.name === 'PasswordException' ? L('the file is password protected, unlock it first', 'ไฟล์ล็อกรหัสผ่านอยู่ ปลดล็อกก่อนนะ') : e.message || L("couldn't open it (damaged or unsupported)", 'เปิดไม่ได้ (ไฟล์อาจเสียหรือไม่รองรับ)')}`;
+const zipSave = async (files, name) => { // files: [[blob, filename]]
+  await lib('jszip/3.10.1/jszip.min.js');
+  const zip = new JSZip();
+  files.forEach(([b, n]) => zip.file(n, b));
+  save(await zip.generateAsync({ type: 'blob' }), name);
+};
+
+let srcs = [], pages = [], dragI = null; // page = { s: source index, n: page index (null for an image), rot, thumb }
+const pstat = t => $('#pdfStatus').textContent = t;
+const save = (blob, name) => {
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: name });
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+};
+async function render(page, scale) { // render a pdf.js page onto white, return the canvas
+  const v = page.getViewport({ scale }), c = document.createElement('canvas'), ctx = c.getContext('2d');
+  c.width = Math.ceil(v.width); c.height = Math.ceil(v.height);
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+  await page.render({ canvasContext: ctx, viewport: v }).promise;
+  return c;
+}
+const draw = async (page, scale, type) => { const c = await render(page, scale); return new Promise(ok => c.toBlob(ok, type, .9)); };
+
+async function pdfAdd(files) {
+  for (const f of files) try {
+    pstat(`⏳ ${L('Opening', 'กำลังเปิด')} ${f.name}...`);
+    let bytes = new Uint8Array(await f.arrayBuffer()), type = f.type;
+    if (isPdf(f)) {
+      const doc = await openPdf(bytes), s = srcs.push({ name: f.name, bytes }) - 1;
+      for (let i = 1; i <= doc.numPages; i++) {
+        const p = await doc.getPage(i), vp = p.getViewport({ scale: 1 });
+        pages.push({ s, n: i - 1, rot: 0, thumb: URL.createObjectURL(await draw(p, 500 / Math.max(vp.width, vp.height), 'image/jpeg')) }); // sharp up to max zoom
+        if (i % 8 === 0) { pstat(`⏳ ${f.name} ${L('page', 'หน้า')} ${i}/${doc.numPages}`); renderPages(); }
+      }
+      doc.destroy();
+    } else if (type.startsWith('image/')) {
+      if (type !== 'image/jpeg' && type !== 'image/png') { // pdf-lib only embeds JPG/PNG, re-encode the rest
+        const bmp = await createImageBitmap(f), c = document.createElement('canvas');
+        c.width = bmp.width; c.height = bmp.height; c.getContext('2d').drawImage(bmp, 0, 0);
+        bytes = new Uint8Array(await (await new Promise(ok => c.toBlob(ok, 'image/png'))).arrayBuffer()); type = 'image/png';
+      }
+      const s = srcs.push({ name: f.name, bytes, type }) - 1;
+      pages.push({ s, n: null, rot: 0, thumb: URL.createObjectURL(f) });
+    } else throw new Error(L('only PDFs and images are supported', 'รองรับเฉพาะ PDF และรูปภาพ'));
+    pstat('');
+  } catch (e) {
+    return renderPages(), pstat(pdfErr(f, e));
+  }
+  renderPages();
+}
+
+function renderPages() {
+  const pg = L('page', 'หน้า');
+  $('#pages').innerHTML = pages.map((p, i) => `<div class="pg" draggable="true" data-i="${i}">
+    <div class="th"><img src="${p.thumb}" alt="${pg} ${i + 1}" draggable="false" style="transform:rotate(${p.rot}deg)"></div>
+    <div class="nm"><b>${i + 1}</b> <span class="hint" title="${esc(srcs[p.s].name)}">${esc(srcs[p.s].name)}${p.n == null ? '' : ' · p' + (p.n + 1)}</span></div>
+    <div class="tools"><button data-a="-1" title="${L('Move earlier', 'เลื่อนไปก่อนหน้า')}" aria-label="${L('Move earlier', 'เลื่อนไปก่อนหน้า')} ${i + 1}">◀</button><button data-a="rot" title="${L('Rotate 90°', 'หมุน 90°')}" aria-label="${L('Rotate', 'หมุน')} ${pg} ${i + 1}">⟳</button><button data-a="del" title="${L('Delete page', 'ลบหน้านี้')}" aria-label="${L('Delete', 'ลบ')} ${pg} ${i + 1}">✕</button><button data-a="1" title="${L('Move later', 'เลื่อนไปถัดไป')}" aria-label="${L('Move later', 'เลื่อนไปถัดไป')} ${i + 1}">▶</button></div>
+  </div>`).join('');
+  $('#pdfActions').hidden = $('#pdfBar').hidden = !pages.length;
+}
+langHooks.push(renderPages, renderDrive, renderAcct);
+
+$('#thSize').oninput = e => $('#pages').style.setProperty('--th', e.target.value + 'px');
+$('#pv').onclick = () => $('#pv').close();
+async function preview(i) { // show the thumbnail at once, swap in a full-res render for PDF pages
+  const p = pages[i], d = $('#pv'), img = $('#pv img'), id = img.dataset.i = Math.random();
+  img.src = p.thumb; img.style.transform = `rotate(${p.rot}deg)`; img.classList.toggle('side', p.rot % 180 !== 0);
+  $('#pv p').textContent = `${L('Page', 'หน้า')} ${i + 1} · ${srcs[p.s].name}${p.n == null ? '' : ' · p' + (p.n + 1)} — ${L('click or press Esc to close', 'คลิกหรือกด Esc เพื่อปิด')}`;
+  d.showModal();
+  if (p.n == null) return;
+  const doc = await openPdf(srcs[p.s].bytes), pg = await doc.getPage(p.n + 1), vp = pg.getViewport({ scale: 1 });
+  const big = await draw(pg, 1600 / Math.max(vp.width, vp.height), 'image/jpeg');
+  doc.destroy();
+  if (d.open && img.dataset.i == id) { URL.revokeObjectURL(img.dataset.big); img.src = img.dataset.big = URL.createObjectURL(big); }
+}
+
+$('#pdfIn').onchange = e => { pdfAdd([...e.target.files]); e.target.value = ''; };
+$('#pages').onclick = e => {
+  if (e.target.tagName === 'IMG') return preview(+e.target.closest('.pg').dataset.i);
+  const b = e.target.closest('button'); if (!b) return;
+  const i = +b.closest('.pg').dataset.i, a = b.dataset.a, j = i + +a;
+  if (a === 'rot') pages[i].rot = (pages[i].rot + 90) % 360;
+  else if (a === 'del') pages.splice(i, 1);
+  else if (pages[j]) [pages[i], pages[j]] = [pages[j], pages[i]];
+  renderPages();
+};
+$('#pages').ondragstart = e => { const g = e.target.closest('.pg'); dragI = +g.dataset.i; g.classList.add('drag'); };
+$('#pages').ondragend = () => { dragI = null; renderPages(); };
+$('#pages').ondragover = e => { if (dragI != null) e.preventDefault(); };
+$('#pages').ondrop = e => {
+  const t = e.target.closest('.pg'); if (dragI == null || !t) return;
+  e.preventDefault(); e.stopPropagation();
+  pages.splice(+t.dataset.i, 0, ...pages.splice(dragI, 1)); dragI = null; renderPages();
+};
+$('#pdfClear').onclick = () => { pages.forEach(p => URL.revokeObjectURL(p.thumb)); srcs = []; pages = []; renderPages(); pstat(''); };
+
+async function buildPdf() {
+  const { PDFDocument, degrees } = await pdflib(), out = await PDFDocument.create(), docs = {};
+  for (const p of pages) {
+    const s = srcs[p.s];
+    if (p.n == null) { // image → A4 page in the image's orientation, scaled to fit
+      const im = await (s.type === 'image/jpeg' ? out.embedJpg(s.bytes) : out.embedPng(s.bytes));
+      const [W, H] = im.width > im.height ? [842, 595] : [595, 842], k = Math.min(W / im.width, H / im.height);
+      const pg = out.addPage([W, H]);
+      pg.drawImage(im, { x: (W - im.width * k) / 2, y: (H - im.height * k) / 2, width: im.width * k, height: im.height * k });
+      pg.setRotation(degrees(p.rot));
+    } else {
+      docs[p.s] ||= await PDFDocument.load(s.bytes, { ignoreEncryption: true });
+      const [pg] = await out.copyPages(docs[p.s], [p.n]);
+      pg.setRotation(degrees((pg.getRotation().angle + p.rot) % 360));
+      out.addPage(pg);
+    }
+  }
+  return out.save();
+}
+
+const EXPORT = {
+  pdf: async (bytes, base) => save(new Blob([bytes], { type: 'application/pdf' }), base + '.pdf'),
+  txt: async (bytes, base) => {
+    const doc = await openPdf(bytes), parts = [];
+    for (let i = 1; i <= doc.numPages; i++) {
+      const t = await (await doc.getPage(i)).getTextContent();
+      parts.push(`--- ${L('Page', 'หน้า')} ${i} ---\n` + t.items.map(x => x.str + (x.hasEOL ? '\n' : '')).join(''));
+    }
+    save(new Blob([parts.join('\n\n')], { type: 'text/plain;charset=utf-8' }), base + '.txt');
+  },
+  async png(bytes, base, ext = 'png') {
+    const doc = await openPdf(bytes), type = ext === 'jpg' ? 'image/jpeg' : 'image/png', imgs = [];
+    for (let i = 1; i <= doc.numPages; i++) {
+      pstat(`⏳ ${L('Converting page', 'แปลงหน้า')} ${i}/${doc.numPages}`);
+      imgs.push(await draw(await doc.getPage(i), 2, type)); // scale 2 ≈ 144 dpi
+    }
+    if (imgs.length === 1) return save(imgs[0], `${base}.${ext}`);
+    await zipSave(imgs.map((b, i) => [b, `${base}-${String(i + 1).padStart(3, '0')}.${ext}`]), base + '.zip');
+  },
+  jpg: (bytes, base) => EXPORT.png(bytes, base, 'jpg'),
+};
+$('#pdfActions').addEventListener('click', async e => {
+  const out = e.target.closest('[data-out]')?.dataset.out; if (!out) return;
+  if (out === 'drive') return driveSaveAll(async () => {
+    const typed = prompt(`${L('File name', 'ตั้งชื่อไฟล์')} (.pdf)`, srcs.length === 1 ? srcs[0].name.replace(/\.[^.]+$/, '') + '-edited' : 'merged');
+    if (typed == null) return;
+    pstat(L('⏳ Working...', '⏳ กำลังทำ...'));
+    return [[new Blob([await buildPdf()], { type: 'application/pdf' }), (typed.trim().replace(/\.pdf$/i, '').replace(/[\\/:*?"<>|]/g, '_') || 'document') + '.pdf']];
+  }, $('#pdfStatus')).catch(err => pstat('❌ ' + (err.message || err)));
+  const guess = srcs.length === 1 ? srcs[0].name.replace(/\.[^.]+$/, '') + '-edited' : 'merged';
+  const typed = prompt(`${L('File name', 'ตั้งชื่อไฟล์')} (.${out === 'pdf' || out === 'txt' || pages.length === 1 ? out : 'zip'})`, guess);
+  if (typed == null) return; // cancelled
+  // ponytail: native prompt(), swap for a styled <dialog> if it ever looks too plain
+  const base = typed.trim().replace(new RegExp(`\\.${out}$`, 'i'), '').replace(/[\\/:*?"<>|]/g, '_') || guess;
+  const btns = document.querySelectorAll('#pdfActions button');
+  btns.forEach(b => b.disabled = true); pstat(L('⏳ Working...', '⏳ กำลังทำ...'));
+  try {
+    await EXPORT[out](await buildPdf(), base);
+    pstat(L('✅ Done, you paid $0', '✅ เสร็จแล้ว จ่ายไป ฿0'));
+  } catch (e) { pstat('❌ ' + (e.message || e)); }
+  finally { btns.forEach(b => b.disabled = false); }
+});
+
+// ---- Watermark: stamp() draws in page-relative units, so the preview, images and PDFs all match ----
+let wmFiles = [], wmLogo = null, wmBase = null;
+const wstat = t => $('#wmStatus').textContent = t;
+const FONT = n => `700 ${n}px Anuphan, sans-serif`;
+const fontReady = () => document.fonts.load(FONT(100), 'Aก').catch(() => {});
+const canvas = (w, h) => Object.assign(document.createElement('canvas'), { width: Math.round(w), height: Math.round(h) });
+
+function stamp(ctx, W, H) {
+  const text = $('#wmText').value.trim(), tile = $('#wmMode').value === 'tile';
+  if (!text && !wmLogo) return;
+  const w = W * $('#wmSize').value / 100 * (tile ? .5 : 1), ang = -$('#wmAng').value * Math.PI / 180;
+  let h, put;
+  if (wmLogo) { h = w * wmLogo.height / wmLogo.width; put = () => ctx.drawImage(wmLogo, -w / 2, -h / 2, w, h); }
+  else {
+    ctx.font = FONT(100);
+    h = 100 * w / ctx.measureText(text).width; // font size that makes the text w wide
+    ctx.font = FONT(h); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = $('#wmColor').value;
+    put = () => ctx.fillText(text, 0, 0);
+  }
+  ctx.save(); ctx.globalAlpha = $('#wmOp').value / 100;
+  ctx.translate(W / 2, H / 2); ctx.rotate(ang);
+  if (!tile) put();
+  else { // rotate the whole grid so rows run along the angle; radius R covers the page at any angle
+    const sx = w * 1.3, sy = h * 3, R = Math.hypot(W, H) / 2;
+    for (let y = -R, r = 0; y < R + sy; y += sy, r++)
+      for (let x = -R - (r % 2) * sx / 2; x < R + sx; x += sx) { ctx.save(); ctx.translate(x, y); put(); ctx.restore(); }
+  }
+  ctx.restore();
+}
+
+async function wmPreview() {
+  const c = $('#wmCanvas');
+  c.hidden = !wmBase; $('#wmEmpty').hidden = !!wmBase;
+  if (!wmBase) return;
+  await fontReady();
+  const k = Math.min(1, 1000 / Math.max(wmBase.width, wmBase.height));
+  c.width = wmBase.width * k; c.height = wmBase.height * k;
+  const ctx = c.getContext('2d');
+  ctx.drawImage(wmBase, 0, 0, c.width, c.height);
+  stamp(ctx, c.width, c.height);
+}
+
+async function wmAdd(files) {
+  for (const f of files) {
+    if (!isPdf(f) && !f.type.startsWith('image/')) { wstat(`❌ ${f.name}: ${L('only PDFs and images are supported', 'รองรับเฉพาะ PDF และรูปภาพ')}`); continue; }
+    if (!wmBase) try { // first file is the preview
+      if (isPdf(f)) {
+        const doc = await openPdf(new Uint8Array(await f.arrayBuffer())), p = await doc.getPage(1), vp = p.getViewport({ scale: 1 });
+        wmBase = await createImageBitmap(await draw(p, 1000 / Math.max(vp.width, vp.height), 'image/png'));
+        doc.destroy();
+      } else wmBase = await createImageBitmap(f);
+    } catch (e) { wstat(pdfErr(f, e)); continue; }
+    wmFiles.push(f);
+  }
+  if (wmFiles.length) wstat(`📎 ${wmFiles.length} ${L('file(s)', 'ไฟล์')}: ${wmFiles.map(f => f.name).join(', ')}`);
+  wmPreview();
+}
+
+async function wmRun() {
+  const outs = await wmBuild(); if (!outs) return;
+  if (outs.length === 1) save(...outs[0]); else await zipSave(outs, 'watermarked.zip');
+  wstat(L('✅ Done, you paid $0', '✅ เสร็จแล้ว จ่ายไป ฿0'));
+}
+async function wmBuild() { // → [[blob, filename]]
+  if (!wmFiles.length) return wstat(L('📂 Add a PDF or image first', '📂 เพิ่มไฟล์ PDF หรือรูปภาพก่อนนะ')), null;
+  await fontReady();
+  const outs = [];
+  for (const f of wmFiles) {
+    wstat(`⏳ ${f.name}...`);
+    const base = f.name.replace(/\.[^.]+$/, '') + '-watermark';
+    if (isPdf(f)) {
+      const { PDFDocument, degrees } = await pdflib(), doc = await PDFDocument.load(await f.arrayBuffer(), { ignoreEncryption: true }), cache = {};
+      for (const pg of doc.getPages()) {
+        const { x, y, width: W, height: H } = pg.getMediaBox(), r = ((pg.getRotation().angle % 360) + 360) % 360;
+        const [dw, dh] = r % 180 ? [H, W] : [W, H]; // size as displayed, so the stamp reads upright on rotated pages
+        const key = dw + 'x' + dh;
+        if (!cache[key]) { // one transparent PNG per page size keeps the original PDF text intact
+          const k = Math.min(2, 4000 / Math.max(dw, dh)), c = canvas(dw * k, dh * k);
+          stamp(c.getContext('2d'), c.width, c.height);
+          cache[key] = await doc.embedPng(await (await new Promise(ok => c.toBlob(ok, 'image/png'))).arrayBuffer());
+        }
+        const [ox, oy] = { 0: [0, 0], 90: [W, 0], 180: [W, H], 270: [0, H] }[r] || [0, 0]; // pdf-lib rotates around (x, y)
+        pg.drawImage(cache[key], { x: x + ox, y: y + oy, width: dw, height: dh, rotate: degrees(r) });
+      }
+      outs.push([new Blob([await doc.save()], { type: 'application/pdf' }), base + '.pdf']);
+    } else {
+      const bmp = await createImageBitmap(f), c = canvas(bmp.width, bmp.height), ctx = c.getContext('2d'), jpg = f.type === 'image/jpeg';
+      ctx.drawImage(bmp, 0, 0);
+      stamp(ctx, c.width, c.height);
+      outs.push([await new Promise(ok => c.toBlob(ok, jpg ? 'image/jpeg' : 'image/png', .92)), base + (jpg ? '.jpg' : '.png')]);
+    }
+  }
+  return outs;
+}
+
+// Print: render every page with its stamp into #wmPrint, then the browser's own print dialog
+// ponytail: whole job held as images in memory (~144 dpi), fine for normal docs, batch it if 200+ page PDFs choke
+async function wmPrint() {
+  if (!wmFiles.length) return wstat(L('📂 Add a PDF or image first', '📂 เพิ่มไฟล์ PDF หรือรูปภาพก่อนนะ'));
+  await fontReady();
+  const urls = [], add = async c => { stamp(c.getContext('2d'), c.width, c.height); urls.push(URL.createObjectURL(await new Promise(ok => c.toBlob(ok, 'image/jpeg', .92)))); };
+  for (const f of wmFiles) {
+    wstat(`⏳ ${f.name}...`);
+    if (isPdf(f)) {
+      const doc = await openPdf(new Uint8Array(await f.arrayBuffer()));
+      for (let i = 1; i <= doc.numPages; i++) await add(await render(await doc.getPage(i), 2));
+      doc.destroy();
+    } else {
+      const bmp = await createImageBitmap(f), c = canvas(bmp.width, bmp.height), ctx = c.getContext('2d');
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(bmp, 0, 0);
+      await add(c);
+    }
+  }
+  const box = $('#wmPrint');
+  box.querySelectorAll('img').forEach(i => URL.revokeObjectURL(i.src));
+  box.innerHTML = urls.map(u => `<img src="${u}" alt="">`).join('');
+  await Promise.all([...box.querySelectorAll('img')].map(i => i.decode()));
+  wstat('');
+  document.body.classList.add('wmp');
+  addEventListener('afterprint', () => document.body.classList.remove('wmp'), { once: true });
+  print();
+}
+
+$('#wmIn').onchange = e => { wmAdd([...e.target.files]); e.target.value = ''; };
+$('#wmImg').onchange = async e => { const f = e.target.files[0]; if (f) { wmLogo = await createImageBitmap(f); wmPreview(); } };
+$('#wmImgClear').onclick = () => { wmLogo = null; $('#wmImg').value = ''; wmPreview(); };
+$('#wmClear').onclick = () => { wmFiles = []; wmBase = null; wstat(''); wmPreview(); };
+for (const [id, unit] of [['wmSize', '%'], ['wmOp', '%'], ['wmAng', '°']])
+  $('#' + id).addEventListener('input', e => $('#' + id + 'V').textContent = e.target.value + unit);
+$('#wm').addEventListener('input', e => { if (e.target.type !== 'file') wmPreview(); });
+for (const [id, fn] of [['wmGo', wmRun], ['wmPrintBtn', wmPrint], ['wmDriveBtn', () => wmFiles.length ? driveSaveAll(wmBuild, $('#wmStatus')) : wmBuild()]]) $('#' + id).onclick = async e => {
+  e.target.disabled = true;
+  try { await fn(); } catch (err) { wstat('❌ ' + (err.message || err)); }
+  finally { e.target.disabled = false; }
+};
+
+// NoteNoi: remember sender details in this browser
+['nName', 'nRole', 'nCompany'].forEach(id => {
+  const el = $('#' + id);
+  try { el.value = localStorage.getItem('note-' + id) || ''; } catch {}
+  el.oninput = () => { try { localStorage.setItem('note-' + id, el.value); } catch {} };
+});
+$('#noteClear').onclick = () => { $('#nTo').value = ''; $('#nMsg').value = ''; };
+
+// Envelope: real-size page; the @page rule only exists while this tab is open
+const envPage = document.head.appendChild(document.createElement('style'));
+try { $('#envFrom').value = localStorage.getItem('env-from') || ''; } catch {}
+$('#envFrom').oninput = e => { try { localStorage.setItem('env-from', e.target.value); } catch {} };
+$('#envClear').onclick = () => { $('#envTo').value = ''; };
+function envSize() {
+  const v = $('#envSize').value, custom = v === 'custom';
+  $('#envCustom').hidden = !custom;
+  const [w, h] = custom ? [+$('#envW').value || 220, +$('#envH').value || 110] : v.split('x').map(Number);
+  $('#envBox').style.cssText = `--w:${w}mm;--h:${h}mm`;
+  envPage.textContent = $('#env').hidden ? '' : `@page{size:${w}mm ${h}mm;margin:0}`;
+}
+['envSize', 'envW', 'envH'].forEach(id => $('#' + id).oninput = envSize);
+
+function route() {
+  const h = ['#pdf', '#wm', '#note', '#env'].includes(location.hash) ? location.hash : '';
+  for (const id of ['pdf', 'wm', 'note', 'env']) $('#' + id).hidden = h !== '#' + id;
+  envSize();
+  $('.hero').hidden = $('#home').hidden = !!h; $('#result').hidden = true;
+  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.hash === h));
+}
+addEventListener('hashchange', route); route();
+setUser(user);
+applyLang(lang);
+</script>
+
+</body>
+</html>
