@@ -186,13 +186,17 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;padding:0 16px 32px;m
 .env-wrap{overflow-x:auto;padding:8px 0 4px}
 /* Envelope front, real size in mm; text scales with envelope height */
 .env{width:var(--w);height:var(--h);margin:0 auto;background:#fff;color:#111;padding:calc(var(--h)*.08);position:relative;font-family:'Sarabun',sans-serif;font-size:calc(var(--h)*.042);line-height:1.45;box-shadow:0 4px 16px rgba(0,0,0,.18)}
-.env textarea{margin:0;border:0;border-radius:0;padding:0;background:transparent;color:#111;font:inherit;resize:none;overflow:hidden;box-shadow:none;outline:1px dashed #ccc}
-.env .efrom{width:50%;font-size:.75em}
-.env .efrom textarea{height:5.2em}
+.env textarea{margin:0;border:0;border-radius:0;padding:0;background:transparent;color:#111;font:inherit;resize:both;overflow:hidden;box-shadow:none;outline:1px dashed #ccc;min-width:20mm;min-height:8mm;max-width:var(--w);max-height:var(--h)}
+/* boxes: drag by the label, resize by the bottom-right corner */
+.env .efrom,.env .eto{position:absolute}
+.env .efrom b,.env .eto b{display:block;cursor:move;touch-action:none;user-select:none}
+.env .efrom b::before,.env .eto b::before{content:'✥ ';color:#0f766e}
+.env .efrom{left:4%;top:8%;font-size:.75em}
+.env .efrom textarea{width:calc(var(--w)*.45);height:5.2em}
 .env .stamp{position:absolute;top:calc(var(--h)*.08);right:calc(var(--h)*.08);width:calc(var(--h)*.2);height:calc(var(--h)*.24);border:1px dashed #999;display:grid;place-items:center;font-size:.55em;color:#999;text-align:center}
-.env .eto{position:absolute;left:42%;right:calc(var(--h)*.08);top:46%}
+.env .eto{left:42%;top:46%}
 .env .eto b{font-size:.8em}
-.env .eto textarea{height:5.6em;font-size:1.15em}
+.env .eto textarea{width:calc(var(--w)*.5);height:5.6em;font-size:1.15em}
 .sizes{display:flex;flex-wrap:wrap;gap:8px;align-items:end;justify-content:center;margin-bottom:12px}
 .sizes select{width:auto}.sizes input{width:90px}
 @media print{
@@ -204,7 +208,7 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;padding:0 16px 32px;m
   #wmPrint img:not(:last-child){break-after:page}
   body,main,#note,#env,.note-wrap,.env-wrap{margin:0!important;padding:0!important;max-width:none;background:#fff!important;border:0;box-shadow:none}
   .note,.env{margin:0;box-shadow:none}
-  .env textarea{outline:0}.env .stamp{visibility:hidden}
+  .env textarea{outline:0;resize:none}.env .stamp{visibility:hidden}.env b::before{content:none!important}
   .env textarea:placeholder-shown,.env b:has(+textarea:placeholder-shown){visibility:hidden}
   .note input{border-color:transparent}
   /* empty fields don't print */
@@ -404,7 +408,7 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;padding:0 16px 32px;m
   </section>
   <section id="env" class="card" hidden>
     <h2><span class="step">✉️</span><span data-th="พิมพ์หน้าซองจดหมาย">Envelope printer</span></h2>
-    <p class="hint" data-th="เลือกขนาดซองตามเอกสาร · พิมพ์ลงบนตัวซองโดยตรง (ตั้งเครื่องพิมพ์เป็นขนาดเดียวกัน) · ที่อยู่ผู้ส่งจำไว้ในเครื่องให้ · กรอบแสตมป์ไม่ถูกพิมพ์">Pick the envelope that fits your document · print straight onto the envelope (set the printer to the same paper size) · sender address is remembered on this device · the stamp box is not printed</p>
+    <p class="hint" data-th="เลือกขนาดซองตามเอกสาร · ลาก ✥ เพื่อย้ายกล่อง ลากมุมขวาล่างเพื่อขยาย/ย่อ · พิมพ์ลงบนตัวซองโดยตรง (ตั้งเครื่องพิมพ์เป็นขนาดเดียวกัน) · ที่อยู่ผู้ส่งจำไว้ในเครื่องให้ · กรอบแสตมป์ไม่ถูกพิมพ์">Pick the envelope that fits your document · drag ✥ to move a box, drag its bottom-right corner to resize · print straight onto the envelope (set the printer to the same paper size) · sender address is remembered on this device · the stamp box is not printed</p>
     <div class="sizes">
       <label><span data-th="ขนาดซอง">Envelope size</span>
         <select id="envSize">
@@ -422,6 +426,7 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;padding:0 16px 32px;m
         <span style="display:flex;gap:6px"><input id="envW" type="number" min="80" max="297" value="220" aria-label="Width mm"><input id="envH" type="number" min="60" max="210" value="110" aria-label="Height mm"></span></label>
       <button type="button" class="btn small" onclick="print()" data-th="🖨️ พิมพ์ / บันทึก PDF">🖨️ Print / Save as PDF</button>
       <button type="button" class="btn ghost small" id="envClear" data-th="ล้างผู้รับ">Clear recipient</button>
+      <button type="button" class="btn ghost small" id="envReset" data-th="↺ จัดกล่องเริ่มต้น">↺ Reset boxes</button>
     </div>
     <div class="env-wrap">
       <div class="env" id="envBox">
@@ -1198,6 +1203,18 @@ const envPage = document.head.appendChild(document.createElement('style'));
 try { $('#envFrom').value = localStorage.getItem('env-from') || ''; } catch {}
 $('#envFrom').oninput = e => { try { localStorage.setItem('env-from', e.target.value); } catch {} };
 $('#envClear').onclick = () => { $('#envTo').value = ''; };
+// drag a box by its label; position kept in % so it survives an envelope size change
+document.querySelectorAll('.env b').forEach(h => h.onpointerdown = e => {
+  const box = h.parentElement, env = $('#envBox'), sx = e.clientX - box.offsetLeft, sy = e.clientY - box.offsetTop;
+  const pct = (v, max) => Math.max(0, Math.min(v, max)) * 100 + '%';
+  h.setPointerCapture(e.pointerId);
+  h.onpointermove = m => {
+    box.style.left = pct((m.clientX - sx) / env.clientWidth, 1 - box.offsetWidth / env.clientWidth);
+    box.style.top = pct((m.clientY - sy) / env.clientHeight, 1 - box.offsetHeight / env.clientHeight);
+  };
+  h.onpointerup = () => h.onpointermove = null;
+});
+$('#envReset').onclick = () => document.querySelectorAll('.env .efrom,.env .eto,.env textarea').forEach(el => el.style.cssText = '');
 function envSize() {
   const v = $('#envSize').value, custom = v === 'custom';
   $('#envCustom').hidden = !custom;
